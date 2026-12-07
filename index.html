@@ -1,0 +1,1537 @@
+<title>Subhrajit Majumder</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Post Graduate Senior Embedded Software Architect: bootloaders, secure OTA, RTOS, industrial gateways and edge AI on STM32 and Renesas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: an editorial paper page. A giant Bodoni wordmark sits behind a light-point portrait; every later section is a full-bleed 3D stage or a quiet mono-ruled index. */
+:root{
+  --bg:#f3f1ec;
+  --bg2:#e9e6df;
+  --card:#fbfaf7;
+  --ink:#151515;
+  --ink2:#3c3b37;
+  --mute:#74716a;
+  --line:#d8d3c8;
+  --accent:#0a7c86;   /* live signal: the one colour */
+  --serif:"Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --sans:"Inter", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --gl:max(16px, env(safe-area-inset-left, 0px));
+  --gr:max(16px, env(safe-area-inset-right, 0px));
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+.patent .wrap{overflow:hidden}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:80;background:var(--bg)}
+a{color:inherit}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{margin:0;font-weight:400}
+p{margin:0}
+:focus-visible{outline:1px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1320px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.serif{font-family:var(--serif)}
+.mute{color:var(--mute)}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);display:flex;gap:10px;align-items:center}
+.kicker b{color:var(--ink);font-weight:500}
+.kicker sup{font-size:9px;color:var(--accent)}
+
+/* ---------- top bar ---------- */
+.bar{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:70;mix-blend-mode:normal;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.bar.solid{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line)}
+.bar .wrap{height:52px;display:flex;align-items:center;gap:18px;max-width:none;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.who{display:flex;gap:12px;align-items:center;text-decoration:none;min-width:0}
+.who i{width:12px;height:12px;display:grid;grid-template-columns:repeat(3,2px);gap:2px;flex:none}
+.who i::before{content:"";grid-column:1/-1;height:12px;background:radial-gradient(circle,var(--ink) 1px,transparent 1.3px) 0 0/4px 4px}
+.who .n{font-family:var(--mono);font-size:11px;letter-spacing:.12em;font-weight:500;white-space:nowrap}
+.who .r{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menu{display:flex;gap:22px;margin-left:auto;align-items:center}
+.menu a{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-decoration:none;color:var(--ink);white-space:nowrap}
+.menu a:hover{color:var(--accent)}
+.menu sup{font-size:8px;color:var(--mute);margin-left:2px}
+.pill{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-decoration:none;background:var(--ink);color:var(--bg)!important;padding:6px 10px;border-radius:2px;white-space:nowrap}
+.pill:hover{background:var(--accent)}
+@media (max-width:1000px){.who .r{display:none}}
+@media (max-width:760px){.menu a:not(.pill){display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:max(620px,min(100svh,960px));overflow:hidden;background:radial-gradient(900px 600px at 50% 55%,#ffffff 0%,var(--bg) 68%)}
+.wordmark{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 62px);text-align:center;font-family:var(--serif);font-weight:500;font-optical-sizing:auto;font-size:clamp(96px,23.5vw,420px);line-height:.78;letter-spacing:-.035em;color:var(--ink);white-space:nowrap;user-select:none;pointer-events:none;transform:translateY(var(--wy,0px))}
+#face{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2;touch-action:pan-y}
+.hero-foot{position:absolute;left:0;right:0;bottom:0;z-index:3;padding-block:0 28px;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--bg) 92%,transparent) 45%,var(--bg))}
+.hero-foot .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;max-width:none;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));padding-top:120px}
+.intro{display:grid;gap:14px;max-width:620px}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);color:var(--ink2);background:color-mix(in srgb,var(--bg2) 80%,transparent)}
+.tag.live{border-color:color-mix(in srgb,var(--accent) 50%,transparent);color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.intro h1{font-family:var(--sans);font-weight:600;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em;line-height:1.05}
+.intro p{font-size:clamp(15px,1.25vw,17px);color:var(--ink2);max-width:58ch}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:12px 16px;border-radius:2px;border:1px solid var(--line);color:var(--ink);background:transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn:hover{border-color:var(--ink)}
+.btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.solid:hover{background:var(--accent);border-color:var(--accent)}
+.corner{text-align:right;display:grid;gap:6px}
+.hint{position:absolute;z-index:3;top:50%;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--mute)}
+.hint.l{left:max(20px,env(safe-area-inset-left,0px))}
+.hint.r{right:max(20px,env(safe-area-inset-right,0px))}
+@media (max-width:760px){.hero-foot .wrap{grid-template-columns:1fr}.corner{text-align:left}.hint{display:none}}
+
+/* ---------- statement ---------- */
+.statement{padding-block:clamp(90px,12vw,170px);border-bottom:1px solid var(--line)}
+.statement p{font-family:var(--serif);font-size:clamp(30px,4.2vw,64px);line-height:1.08;letter-spacing:-.015em;max-width:20ch;text-wrap:balance}
+.statement p em{color:var(--mute)}
+.statement .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:40px;align-items:end}
+.facts{display:grid;gap:0;border-top:1px solid var(--line)}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.facts span:first-child{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding-top:2px}
+.facts span:last-child{text-align:right}
+@media (max-width:900px){.statement .grid{grid-template-columns:1fr}}
+
+/* ---------- section head ---------- */
+.sec{padding-block:clamp(80px,10vw,140px)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;margin-bottom:48px}
+.head h2{font-family:var(--serif);font-size:clamp(46px,7.5vw,120px);line-height:.9;letter-spacing:-.03em}
+.head h2 i{font-style:italic;color:var(--mute)}
+.head p{max-width:42ch;color:var(--mute);font-size:15px}
+@media (max-width:800px){.head{grid-template-columns:1fr}}
+
+/* ---------- board band ---------- */
+.band{position:relative;height:min(78vh,720px);min-height:460px;overflow:hidden;border-block:1px solid var(--line);background:radial-gradient(700px 420px at 25% 30%,rgba(123,79,216,.16),transparent 70%),radial-gradient(800px 480px at 80% 70%,rgba(10,124,134,.18),transparent 70%),radial-gradient(600px 400px at 60% 10%,rgba(224,160,32,.16),transparent 70%),var(--bg)}
+#board{position:absolute;inset:0;width:100%;height:100%;display:block}
+.band .over{position:absolute;inset:auto 0 0 0;z-index:2;padding-block:0 32px;background:linear-gradient(180deg,transparent,var(--bg) 85%);pointer-events:none}
+.band .over .wrap{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;padding-top:80px}
+.band h3{font-family:var(--serif);font-size:clamp(34px,4.6vw,68px);line-height:.95;letter-spacing:-.02em;max-width:14ch}
+.band .spec{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--mute);line-height:1.9;text-align:right;text-transform:uppercase}
+.band .spec b{color:var(--accent);font-weight:400}
+
+/* ---------- work index ---------- */
+.index{border-top:1px solid var(--line)}
+.row{border-bottom:1px solid var(--line)}
+.row summary{list-style:none;display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,260px) 120px 24px;gap:20px;align-items:baseline;padding:26px 0;cursor:pointer}
+.row summary::-webkit-details-marker{display:none}
+.row .no{font-family:var(--mono);font-size:11px;color:var(--mute)}
+.row h3{font-family:var(--serif);font-size:clamp(26px,3vw,44px);line-height:1;letter-spacing:-.015em;transition:color .2s}
+.row summary:hover h3{color:var(--accent)}
+.row .cat{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--mute);text-transform:uppercase}
+.row .yr{font-family:var(--mono);font-size:12px;text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+.row .yr b{color:var(--accent);font-weight:400}
+.row .pm{font-family:var(--mono);color:var(--mute);text-align:right;transition:transform .25s}
+.row[open] .pm{transform:rotate(45deg)}
+.row .body{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1fr);gap:20px;padding:0 0 34px}
+.row .body > div{min-width:0}
+.row .lede{font-size:17px;color:var(--ink2);max-width:60ch}
+.ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.ul li{position:relative;padding-left:18px;color:var(--ink2);font-size:14.5px}
+.ul li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:1px;background:var(--accent)}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.stack span{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;padding:4px 8px;border:1px solid var(--line);border-radius:2px;color:var(--mute)}
+.tbl{overflow-x:auto;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;color:var(--mute)}
+thead th{color:var(--accent);font-weight:400}
+tr:last-child td{border-bottom:0}
+caption{caption-side:bottom;text-align:left;padding:10px;color:var(--mute);font-family:var(--sans);font-size:12.5px}
+.lnk{display:inline-flex;gap:6px;margin-top:16px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);text-decoration:none;margin-right:16px}
+.lnk:hover{text-decoration:underline}
+@media (max-width:900px){
+  .row summary{grid-template-columns:36px minmax(0,1fr) 70px 18px;gap:12px}
+  .row .cat{display:none}
+  .row .body{grid-template-columns:1fr;padding-left:48px}
+  .row .body > .sp{display:none}
+}
+@media (max-width:520px){.row .body{padding-left:0}}
+
+/* ---------- patent ---------- */
+.patent{border-block:1px solid var(--line);background:linear-gradient(180deg,var(--bg),#e9e6df 50%,var(--bg))}
+.pt{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.pt h2{font-family:var(--serif);font-size:clamp(36px,5vw,76px);line-height:.95;letter-spacing:-.02em}
+.pt h2 i{color:var(--mute)}
+.seal{position:relative;aspect-ratio:1;max-width:400px;width:100%;justify-self:center;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;text-align:center}
+.seal::before{content:"";position:absolute;inset:14px;border-radius:50%;border:1px dashed #c9c4b9}
+.seal .in{display:grid;gap:8px;padding:30px}
+.seal .big{font-family:var(--serif);font-size:clamp(30px,4vw,48px);line-height:1}
+.seal svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.seal svg{animation:none}}
+@media (max-width:860px){.pt{grid-template-columns:1fr}}
+
+/* ---------- journey stage ---------- */
+.journey{position:relative;height:calc(var(--n,7) * 100svh)}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;--tint:#f2b544;background:radial-gradient(900px 620px at 64% 50%,color-mix(in srgb,var(--tint) 38%,#fff) 0%,color-mix(in srgb,var(--tint) 16%,#f3f1ec) 50%,color-mix(in srgb,var(--tint) 26%,#e6e2da) 100%);transition:background .8s}
+#studio{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
+.ghost{position:absolute;right:-2vw;top:50%;transform:translateY(-50%);font-family:var(--serif);font-size:clamp(160px,34vw,560px);line-height:.8;letter-spacing:-.05em;color:color-mix(in srgb,var(--tint) 30%,#fff);mix-blend-mode:normal;opacity:.9;user-select:none;pointer-events:none;z-index:0;transition:opacity .5s}
+.chap{position:absolute;z-index:2;left:max(24px,env(safe-area-inset-left,0px));top:96px;width:min(440px,42vw);display:grid;gap:14px;transition:opacity .45s, transform .45s}
+.chap.out{opacity:0;transform:translateY(14px)}
+.chap .logo{height:44px;padding:7px 12px;background:#fff;border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.08);border-radius:3px;display:inline-flex;align-items:center;width:max-content;max-width:100%}
+.chap .logo img{max-height:30px;width:auto}
+.chap h3{font-family:var(--serif);font-size:clamp(34px,3.8vw,58px);line-height:.95;letter-spacing:-.02em}
+.chap .org{font-size:15px;color:var(--ink2)}
+.chap p.d{font-size:15px;color:var(--ink2);max-width:46ch}
+.chap .when{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--mute)}
+.minimap{position:absolute;z-index:2;right:max(24px,env(safe-area-inset-right,0px));top:90px;width:150px;display:grid;gap:6px;justify-items:end}
+.minimap svg{width:150px;height:auto;display:block}
+.minimap .cap{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+.rail{position:absolute;z-index:3;left:0;right:0;bottom:0;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.rail .wrap{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));max-width:none;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.rail button{all:unset;cursor:pointer;padding:14px 10px 16px;border-left:1px solid var(--line);display:grid;gap:4px;position:relative;min-width:0}
+.rail button:first-child{border-left:0}
+.rail button span{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rail button b{font-family:var(--serif);font-weight:500;font-size:20px;line-height:1}
+.rail button::after{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.rail button.on::after{transform:scaleX(1)}
+.rail button.on b{color:var(--accent)}
+.rail button:focus-visible{outline:1px solid var(--accent);outline-offset:-4px}
+@media (max-width:860px){
+  .chap{top:auto;bottom:96px;width:auto;right:max(24px,env(safe-area-inset-right,0px));gap:8px;padding:16px;background:color-mix(in srgb,var(--bg) 78%,transparent);border:1px solid var(--line);backdrop-filter:blur(6px)}
+  .chap p.d{display:none}
+  .chap h3{font-size:30px}
+  .minimap{top:70px;width:96px}.minimap svg{width:96px}
+  .rail button span{display:none}
+  .rail button{padding:12px 4px;text-align:center}
+  .rail button b{font-size:15px}
+}
+
+/* ---------- now building ---------- */
+.builds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.build{background:var(--card);padding:clamp(22px,3vw,36px);display:grid;gap:14px;align-content:start;min-width:0}
+.build.n6{background:linear-gradient(160deg,#e3eeee,var(--card) 60%)}
+.build .top{display:flex;justify-content:space-between;gap:12px}
+.build h3{font-family:var(--serif);font-size:clamp(28px,2.8vw,40px);line-height:1;letter-spacing:-.01em}
+.build p{color:var(--ink2);font-size:15px;max-width:58ch}
+.track{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:4px}
+.track div{display:grid;gap:6px}
+.track i{display:block;height:2px;background:var(--line)}
+.track .done i{background:var(--ink)}
+.track .now i{background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.track span{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.track .now span{color:var(--accent)}
+.build dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;font-size:13px;border-top:1px dashed var(--line);padding-top:12px}
+.build dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding-top:2px}
+.build dd{margin:0;color:var(--ink2)}
+@media (max-width:860px){.builds{grid-template-columns:1fr}}
+
+/* ---------- bench ---------- */
+.bench{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,60px);align-items:center}
+.benchview{position:relative;aspect-ratio:1.35;width:100%;border:1px solid var(--line);background:radial-gradient(circle at 50% 55%,#ffffff,var(--bg) 72%);overflow:hidden}
+#bench3d{position:absolute;inset:0;width:100%;height:100%;display:block}
+.benchview .cap{position:absolute;left:14px;bottom:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+.benchview .nm{position:absolute;left:14px;top:12px;font-family:var(--serif);font-size:26px}
+.gear{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.gear li{border-bottom:1px solid var(--line)}
+.gear button{all:unset;cursor:pointer;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:14px;align-items:baseline;width:100%;padding:13px 0}
+.gear button .k{font-family:var(--mono);font-size:10.5px;color:var(--mute)}
+.gear button .t{font-family:var(--serif);font-size:clamp(20px,1.8vw,26px);line-height:1.1}
+.gear button .u{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--mute);text-transform:uppercase;text-align:right}
+.gear button.on .t,.gear button:hover .t{color:var(--accent)}
+.gear button:focus-visible{outline:1px solid var(--accent);outline-offset:2px}
+.why{margin-top:18px;font-size:14px;color:var(--mute);max-width:52ch}
+@media (max-width:860px){.bench{grid-template-columns:1fr}}
+
+/* ---------- services ---------- */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.gig{background:var(--card);padding:26px;display:grid;gap:12px;grid-template-rows:auto auto 1fr auto;min-width:0}
+.gig .c{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.gig h3{font-family:var(--serif);font-size:26px;line-height:1.05}
+.gig ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;align-content:start}
+.gig li{font-size:14px;color:var(--ink2);padding-left:16px;position:relative}
+.gig li::before{content:"+";position:absolute;left:0;color:var(--mute)}
+.gig .f{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:14px;margin-top:6px}
+.gig .f span{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.gig .f a{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);text-decoration:none;white-space:nowrap}
+.gig .f a:hover{color:var(--accent)}
+@media (max-width:980px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.svc{grid-template-columns:1fr}}
+.brief{margin-top:48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;border:1px solid var(--line);padding:clamp(20px,3.5vw,40px)}
+.brief h3{font-family:var(--serif);font-size:clamp(30px,3.4vw,48px);line-height:1}
+.brief .l{display:grid;gap:14px;align-content:start}
+.brief .l p{color:var(--mute)}
+form{display:grid;gap:12px}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:grid;gap:6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+input,select,textarea{font:inherit;font-family:var(--sans);font-size:15px;letter-spacing:0;text-transform:none;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:2px;padding:10px 12px;width:100%}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+.msg{font-size:13px;color:var(--accent);min-height:1.2em}
+@media (max-width:860px){.brief{grid-template-columns:1fr}}
+@media (max-width:480px){.r2{grid-template-columns:1fr}}
+
+/* ---------- posts ---------- */
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.post{background:var(--card);padding:24px;display:grid;gap:10px;align-content:start;text-decoration:none;transition:background .2s}
+.post:hover{background:#fff}
+.post .k{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.post h3{font-family:var(--serif);font-size:24px;line-height:1.05}
+.post p{font-size:14px;color:var(--ink2)}
+.empty{background:var(--card);padding:24px;color:var(--mute);grid-column:1/-1}
+@media (max-width:980px){.posts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.posts{grid-template-columns:1fr}}
+
+/* ---------- skills ---------- */
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.skills div{padding:18px 18px 18px 0;border-bottom:1px solid var(--line);display:grid;gap:6px}
+.skills h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:400}
+.skills p{font-size:14.5px}
+@media (max-width:900px){.skills{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.skills{grid-template-columns:1fr}}
+
+/* ---------- contact ---------- */
+.contact{border-top:1px solid var(--line);padding-block:clamp(90px,12vw,160px) 40px}
+.contact h2{font-family:var(--serif);font-size:clamp(54px,11vw,190px);line-height:.85;letter-spacing:-.04em}
+.contact h2 i{color:var(--mute)}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:48px}
+.cgrid > *{background:var(--card);padding:24px;display:grid;gap:8px;text-decoration:none;min-width:0}
+.cgrid .v{font-family:var(--serif);font-size:clamp(22px,2.6vw,36px);overflow-wrap:anywhere;user-select:all}
+.cgrid a:hover .v{color:var(--accent)}
+.cgrid .act{display:flex;gap:10px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding-block:24px 32px;font-size:12px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--mute)}
+/* ---------- flagship visuals ---------- */
+.row.feat summary .viz{grid-column:1/-1;order:9;position:relative;height:270px;border:1px solid var(--line);background:linear-gradient(180deg,#fff,var(--card));margin-top:6px;overflow:hidden}
+.row.feat summary .viz canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media (max-width:700px){.row.feat summary .viz{height:230px}}
+/* ---------- roles ---------- */
+.roles{border-block:1px solid var(--line);background:var(--card)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats div{padding:22px 18px 22px 0;display:grid;gap:6px}
+.stats b{font-family:var(--serif);font-weight:500;font-size:clamp(44px,5vw,76px);line-height:.9}
+.stats span{font-size:14px;color:var(--ink2);max-width:24ch}
+.bring{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:40px}
+.bring article{background:var(--bg);padding:24px;display:grid;gap:10px;align-content:start}
+.bring .c{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.bring h3{font-family:var(--serif);font-size:26px;line-height:1.05}
+.bring p{font-size:14.5px;color:var(--ink2)}
+@media (max-width:980px){.stats,.bring{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.stats,.bring{grid-template-columns:1fr}}
+/* ---------- lab and research ---------- */
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:start}
+.studies{border-top:1px solid var(--line)}
+.study{border-bottom:1px solid var(--line)}
+.study button{all:unset;cursor:pointer;display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:14px;align-items:baseline;width:100%;padding:16px 0}
+.study .k{font-family:var(--mono);font-size:10.5px;color:var(--mute)}
+.study .t{font-family:var(--serif);font-size:clamp(22px,2vw,30px);line-height:1.08;transition:color .2s}
+.study .u{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
+.study button:hover .t,.study.on .t{color:var(--accent)}
+.study button:focus-visible{outline:1px solid var(--accent);outline-offset:2px}
+.study .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.study.on .more{grid-template-rows:1fr}
+.study .more > div{overflow:hidden;padding-left:44px}
+.study .more p{font-size:15px;color:var(--ink2);max-width:54ch}
+.study .more dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:12px 0 18px;font-size:13.5px}
+.study .more dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding-top:2px}
+.study .more dd{margin:0}
+.study .more a{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);text-decoration:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{all:unset;cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:.04em;padding:7px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink2);transition:all .2s}
+.chips button.use{border-color:color-mix(in srgb,var(--accent) 55%,transparent);color:var(--accent)}
+.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button:focus-visible{outline:1px solid var(--accent);outline-offset:2px}
+.record{margin-top:56px}
+.rgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:14px}
+.rgrid a{background:var(--card);padding:18px;display:grid;gap:6px;text-decoration:none;align-content:start}
+.rgrid a:hover{background:#fff}.rgrid a:hover b{color:var(--accent)}
+.rgrid b{font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.1}
+.rgrid span:last-child{font-size:13px;color:var(--mute)}
+@media (max-width:1000px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.lab{grid-template-columns:1fr}}
+@media (max-width:520px){.rgrid{grid-template-columns:1fr}}
+/* ---------- colour system (v4): one hue per idea, used sparingly ---------- */
+:root{--c1:#e2553f;--c2:#d99a12;--c3:#7b4fd8;--c4:#2f6fe0;--c5:#2f9a5a;--grad:linear-gradient(100deg,#0a7c86 0%,#2f6fe0 35%,#7b4fd8 65%,#e2553f 100%)}
+.hero{background:radial-gradient(520px 420px at 22% 30%,rgba(226,85,63,.16),transparent 70%),radial-gradient(600px 460px at 80% 24%,rgba(47,111,224,.16),transparent 70%),radial-gradient(640px 520px at 62% 78%,rgba(10,124,134,.16),transparent 70%),radial-gradient(500px 380px at 12% 85%,rgba(217,154,18,.14),transparent 70%),var(--bg)}
+.head h2 i,.contact h2 i,.statement p em{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tags .tag:nth-child(2){border-color:rgba(123,79,216,.4);color:var(--c3);background:rgba(123,79,216,.08)}
+.tags .tag:nth-child(3){border-color:rgba(226,85,63,.4);color:var(--c1);background:rgba(226,85,63,.07)}
+.btn.solid{background:var(--ink);border-color:var(--ink)}
+.btn.solid:hover{background:var(--grad);border-color:transparent;color:#fff}
+.pill:hover{background:var(--grad);color:#fff!important}
+.index .row:nth-child(5n+1){--rc:#0a7c86}.index .row:nth-child(5n+2){--rc:#2f6fe0}.index .row:nth-child(5n+3){--rc:#7b4fd8}.index .row:nth-child(5n+4){--rc:#e2553f}.index .row:nth-child(5n+5){--rc:#d99a12}
+.row .no{color:var(--rc);font-weight:600}
+.row summary:hover h3{color:var(--rc)}
+.row.feat summary .viz{border-top:3px solid var(--rc)}
+.ul li::before{background:var(--rc,var(--accent))}
+.stats div:nth-child(1) b{color:#0a7c86}.stats div:nth-child(2) b{color:var(--c4)}.stats div:nth-child(3) b{color:var(--c3)}.stats div:nth-child(4) b{color:var(--c1)}
+.bring article{border-top:3px solid var(--bc)}
+.bring article:nth-child(1){--bc:#0a7c86}.bring article:nth-child(2){--bc:var(--c4)}.bring article:nth-child(3){--bc:var(--c3)}.bring article:nth-child(4){--bc:var(--c1)}
+.bring .c{color:var(--bc)}
+.gig{border-top:3px solid var(--gc)}.gig .c{color:var(--gc)}
+.gig:nth-child(6n+1){--gc:#0a7c86}.gig:nth-child(6n+2){--gc:var(--c4)}.gig:nth-child(6n+3){--gc:var(--c3)}.gig:nth-child(6n+4){--gc:var(--c1)}.gig:nth-child(6n+5){--gc:var(--c2)}.gig:nth-child(6n+6){--gc:var(--c5)}
+.build{border-top:3px solid var(--gc)}.build:nth-child(6n+1){--gc:#0a7c86}.build:nth-child(6n+2){--gc:var(--c3)}.build:nth-child(6n+3){--gc:var(--c4)}.build:nth-child(6n+4){--gc:var(--c1)}.build:nth-child(6n+5){--gc:var(--c2)}.build:nth-child(6n+6){--gc:var(--c5)}
+.track .now i{background:var(--gc);box-shadow:0 0 10px var(--gc)}.track .now span{color:var(--gc)}
+.study:nth-child(6n+1){--sc:#0a7c86}.study:nth-child(6n+2){--sc:var(--c2)}.study:nth-child(6n+3){--sc:var(--c3)}.study:nth-child(6n+4){--sc:var(--c4)}.study:nth-child(6n+5){--sc:var(--c1)}.study:nth-child(6n+6){--sc:var(--c5)}
+.study .k{color:var(--sc);font-weight:600}.study button:hover .t,.study.on .t{color:var(--sc)}.study.on{box-shadow:inset 3px 0 0 var(--sc)}
+.rgrid a{border-top:3px solid var(--rc2)}.rgrid a:nth-child(1){--rc2:#0a7c86}.rgrid a:nth-child(2){--rc2:var(--c4)}.rgrid a:nth-child(3){--rc2:var(--c3)}.rgrid a:nth-child(4){--rc2:var(--c1)}.rgrid a:nth-child(5){--rc2:var(--c2)}
+.post{border-top:3px solid var(--pc)}.post:nth-child(5n+1){--pc:#0a7c86}.post:nth-child(5n+2){--pc:var(--c4)}.post:nth-child(5n+3){--pc:var(--c3)}.post:nth-child(5n+4){--pc:var(--c1)}.post:nth-child(5n+5){--pc:var(--c2)}
+.post .k span:first-child{color:var(--pc)}
+.skills div:nth-child(4n+1) h4{color:#0a7c86}.skills div:nth-child(4n+2) h4{color:var(--c4)}.skills div:nth-child(4n+3) h4{color:var(--c3)}.skills div:nth-child(4n+4) h4{color:var(--c1)}
+.patent{background:radial-gradient(600px 400px at 85% 50%,rgba(123,79,216,.12),transparent 70%),radial-gradient(500px 360px at 10% 30%,rgba(10,124,134,.1),transparent 70%),var(--bg)}
+.roles{background:radial-gradient(700px 400px at 90% 10%,rgba(47,111,224,.1),transparent 70%),radial-gradient(600px 400px at 5% 90%,rgba(226,85,63,.08),transparent 70%),var(--card)}
+.contact{background:radial-gradient(700px 460px at 80% 40%,rgba(123,79,216,.12),transparent 70%),radial-gradient(600px 420px at 10% 80%,rgba(217,154,18,.12),transparent 70%)}
+.benchview{background:radial-gradient(circle at 50% 55%,#ffffff,color-mix(in srgb,var(--c4) 8%,var(--bg)) 75%)}
+.facts .edu{display:inline-flex;align-items:center;gap:10px;justify-content:flex-end;flex-wrap:wrap}.facts .edu img{height:26px;width:auto;background:#fff;padding:3px 6px;border:1px solid var(--line);border-radius:3px}
+.flowband{height:min(92vh,820px);min-height:560px}
+@media (max-width:700px){.flowband{height:auto;min-height:0}.flowband #board{position:relative;height:460px}.flowband .over{position:relative;background:none;padding-top:0}.flowband .over .wrap{padding-top:16px}}.flowband .over{background:linear-gradient(180deg,transparent,var(--bg) 70%)}
+</style>
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="who" href="#top"><i aria-hidden="true"></i><span class="n">SUBHRAJIT MAJUMDER</span><span class="r">/ &nbsp;POST GRADUATE SENIOR EMBEDDED SOFTWARE ARCHITECT</span></a>
+    <nav class="menu" aria-label="Sections">
+      <a href="#work">WORK<sup>(12)</sup></a>
+      <a href="#journey">JOURNEY</a>
+            <a href="#bench">RESEARCH</a>
+      <a href="#hire">FREELANCE</a>
+      <a class="pill" href="#roles">WORK WITH ME ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<!-- ============ HERO ============ -->
+<section class="hero" aria-label="Introduction">
+  <div class="wordmark" id="wordmark" aria-hidden="true">MAJUMDER</div>
+  <canvas id="face" aria-label="Portrait of Subhrajit Majumder drawn in ink points. Move the cursor to turn his head, click to send a ripple."></canvas>
+  <span class="hint l" aria-hidden="true">← MOVE · CLICK</span>
+  <span class="hint r" aria-hidden="true">KOLKATA · IST</span>
+  <div class="hero-foot">
+    <div class="wrap">
+      <div class="intro">
+        <div class="tags"><span class="tag live">Open to senior roles</span><span class="tag">Research &amp; freelance</span><span class="tag">Firmware · RTOS · Edge AI</span></div>
+        <h1>Subhrajit Majumder</h1>
+        <p>Post Graduate Senior Embedded Software Architect. I design bootloaders, secure over-the-air updates, industrial gateways and RTOS systems on STM32 and Renesas, and I hold a granted patent in multi-axis OCT imaging.</p>
+        <div class="ctas"><a class="btn solid" href="#roles">Hiring? Start here ↗</a><a class="btn" href="#work">Selected work</a><a class="btn" href="#hire">Freelance</a></div>
+      </div>
+      <div class="corner">
+        <span class="mono mute">M.Tech · CDAC Mohali</span>
+        <span class="mono mute">Patent No. 202441061476</span>
+        <span class="mono mute">Scroll ↓</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATEMENT ============ -->
+<section class="statement" aria-label="About">
+  <div class="wrap grid">
+    <p>Four years of firmware for <em>defence radios, eye scanners, battery packs</em> and factory floors. All of it built to keep working long after I've left the room.</p>
+    <div class="facts">
+      <div><span>Role</span><span>Post Graduate Senior Embedded Software Architect</span></div>
+      <div><span>Now</span><span>Industrial dataloggers and gateway development, industrial smart sensors</span></div>
+      <div><span>Education</span><span class="edu"><img src="img/cdac.png" alt="C-DAC logo">M.Tech Embedded Systems, CDAC Mohali</span></div>
+      <div><span>Patent</span><span>ArMAC-based OCT system, 2026</span></div>
+      <div><span>Bench</span><span>STM32N6570-DK on the desk</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOR HIRING TEAMS ============ -->
+<section class="sec roles" id="roles" aria-labelledby="roles-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="roles-h">For hiring<br><i>teams</i></h2>
+      <p>Open to senior and lead embedded roles, on-site in Kolkata, hybrid or remote. Here is what I bring to a firmware team, in one screen.</p>
+    </div>
+    <div class="stats">
+      <div><b>4+</b><span>years shipping production firmware</span></div>
+      <div><b>5</b><span>employers across defence, medical, energy and industrial</span></div>
+      <div><b>1</b><span>granted patent, multi-axis OCT</span></div>
+      <div><b>2</b><span>journal publications</span></div>
+    </div>
+    <div class="bring">
+      <article><span class="c">01 · Architecture</span><h3>Systems that survive the field</h3><p>Bootloaders with rollback, fail-safe settings storage, per-task watchdogs and RTOS designs that fail one task at a time, not the whole device.</p></article>
+      <article><span class="c">02 · Delivery</span><h3>From spec to shipped</h3><p>Shipped a secure FOTA platform in March 2026 and now lead two industrial gateways on Renesas and STM32WBA, including the web and mobile protocols.</p></article>
+      <article><span class="c">03 · Research</span><h3>Measured, written down</h3><p>A granted patent, two papers and bench data published with my open-source work. I write the spec, the audit and the root cause, not only the patch.</p></article>
+      <article><span class="c">04 · Range</span><h3>Silicon to cloud</h3><p>Board bring-up, RTOS, BLE, LoRa, Modbus, SDI-12, AES and edge AI on the STM32N6 NPU. Comfortable across hardware, firmware and the tools around them.</p></article>
+    </div>
+    <div class="ctas" style="margin-top:32px"><a class="btn solid" href="mailto:subhrajitkpc@gmail.com?subject=Role%20enquiry" data-mail="Role enquiry">Email about a role ↗</a><a class="btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=subhrajitkpc@gmail.com&amp;su=Role%20enquiry" target="_blank" rel="noopener">Use Gmail ↗</a><a class="btn" href="https://www.linkedin.com/in/subhrajit-majumder-260218127" target="_blank" rel="noopener">LinkedIn profile ↗</a><a class="btn" id="cvbtn" href="cv/Subhrajit_Majumder_CV.pdf" download="Subhrajit_Majumder_CV.pdf" target="_blank" rel="noopener">Download my CV ↓</a></div><p class="msg" id="rolemsg" role="status" style="margin-top:10px"></p>
+  </div>
+</section>
+
+<!-- ============ BOARD BAND ============ -->
+<div class="band flowband" aria-label="Animated project flow from sensors through an RTOS microcontroller and edge AI to a robotic arm, with gateway and cloud">
+  <canvas id="board" data-viz="flow" aria-hidden="true"></canvas>
+  <div class="over"><div class="wrap">
+    <h3>From sensor to motion, and back.</h3>
+    <div class="spec">How I build a system · <b>sense → compute → decide → act → connect</b><br>RTOS task design · edge AI and DSP · motor control<br>Industrial gateways · cloud data and OTA updates</div>
+  </div></div>
+</div>
+
+<!-- ============ WORK ============ -->
+<section class="sec" id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="work-h">Selected<br><i>work</i></h2>
+      <p>Production firmware from four employers and my own open builds. Open any row for the detail. Client work is described at the level I'm allowed to share.</p>
+    </div>
+    <div class="index">
+      <details class="row feat" open>
+        <summary><span class="no">01</span><h3>Modbus RTU ⇄ TCP converter with gateway support</h3><span class="cat">Industrial · Renesas · ThreadX</span><span class="yr"><b>● Now</b></span><span class="pm">+</span><div class="viz"><canvas data-viz="modbus" role="img" aria-label="Field devices on RS-232, RS-485 and SDI-12 read once, published over Modbus TCP"></canvas></div></summary>
+        <div class="body"><div class="sp"></div>
+          <div><p class="lede">Firmware for an industrial Modbus converter that works both ways, RTU to TCP and TCP to RTU, so RS-232, RS-485 and SDI-12 field devices and Ethernet masters can talk to each other, configured entirely from a built-in web interface.</p>
+          <div class="stack"><span>C</span><span>Renesas FSP</span><span>ThreadX</span><span>NetX Duo</span><span>Modbus RTU/TCP</span><span>HTML/CSS/JS</span></div></div>
+          <div><ul class="ul">
+            <li>Bidirectional conversion, Modbus RTU-to-TCP and TCP-to-RTU, with gateway mode and configurable unit-ID routing across two serial ports and remote TCP slaves.</li>
+            <li>Embedded HTTP configuration server on NetX Duo with session login, server-side validation and atomic settings commit.</li>
+            <li>Table-driven, schema-based web UI: pages and fields are defined in firmware data, not hard-coded in the renderer.</li>
+            <li>Fail-safe settings in data flash (dual slot, CRC, sequence number) and a power-cycle-persistent event log.</li>
+            <li>SNTP time sync, DNS and SMTP email alerts on configurable events.</li>
+            <li>A PC simulator of the whole web server and backend, so UI and protocol are tested without hardware.</li>
+          </ul></div>
+        </div>
+      </details>
+      <details class="row feat">
+        <summary><span class="no">02</span><h3>BLE sensor and power gateway</h3><span class="cat">Industrial IoT · STM32WBA · ThreadX</span><span class="yr"><b>● Now</b></span><span class="pm">+</span><div class="viz"><canvas data-viz="ble" role="img" aria-label="Modbus sensors on RS-485, battery and USB-PD power, live data to a phone over BLE"></canvas></div></summary>
+        <div class="body"><div class="sp"></div>
+          <div><p class="lede">A battery-powered BLE gateway that polls industrial RS-485 Modbus RTU sensors and streams live data, status and configuration to a mobile app over a custom JSON protocol.</p>
+          <div class="stack"><span>STM32WBA</span><span>ThreadX</span><span>BLE</span><span>Modbus RTU</span><span>BQ25703A</span><span>CYPD3177</span></div></div>
+          <div><ul class="ul">
+            <li>BLE JSON protocol for live data, command/response, RTC sync and async events, with MTU-aware chunked notifications and brace-count reassembly of fragmented writes.</li>
+            <li>RS-485 Modbus RTU master for S16/U16/S32/U32/float registers in both word orders, validated on MBMET 901/500, Satec PM130EH+ and Gill WindSonic.</li>
+            <li>BQ25703A charger and CYPD3177 USB-PD sink over I²C, with 5-second battery telemetry and on-change USB-PD contract reporting.</li>
+            <li>Migrated from bare-metal BLE to ThreadX with a queue-based messaging layer; traced a stack-overflow hard fault through the fault registers.</li>
+            <li>Wrote the protocol specification and firmware audit used by the mobile-app team.</li>
+          </ul></div>
+        </div>
+      </details>
+      <details class="row feat">
+        <summary><span class="no">03</span><h3>FOTA bootloader and secure OTA</h3><span class="cat">Industrial IoT · Renesas</span><span class="yr">2025 – Mar 2026</span><span class="pm">+</span><div class="viz"><canvas data-viz="fota" role="img" aria-label="Encrypted image staged into bank B, verified, swapped, or rolled back"></canvas></div></summary>
+        <div class="body"><div class="sp"></div>
+          <div><p class="lede">An end-to-end over-the-air platform, shipped in March 2026: a fail-safe dual-bank bootloader, a REST command channel straight into the MCU, and AES-256 encrypted payloads.</p>
+          <div class="stack"><span>Renesas RA/RX</span><span>ThreadX</span><span>NetX Duo · FileX · USBX</span><span>AES-256</span></div></div>
+          <div><ul class="ul">
+            <li>Dual-bank flash layout with CRC integrity checks and automatic rollback on a failed image.</li>
+            <li>OTA reconfiguration of MCU parameters and peripherals without a full flash cycle.</li>
+            <li>Custom wear-levelling and sector management for NOR flash and EEPROM.</li>
+            <li>Payloads and data at rest secured with AES-256 through ThreadX Crypto.</li>
+          </ul></div>
+        </div>
+      </details>
+      <details class="row feat">
+        <summary><span class="no">04</span><h3>TetraGate</h3><span class="cat">Open source · STM32F429 · FreeRTOS</span><span class="yr">2026</span><span class="pm">+</span><div class="viz"><canvas data-viz="tetra" role="img" aria-label="Four radios on four frequencies, each on its own SPI bus and task"></canvas></div></summary>
+        <div class="body"><div class="sp"></div>
+          <div><p class="lede">A four-channel LoRa gateway with a touch display, a browser console and authenticated sensor nodes. Four RFM95W radios on four frequencies, each on its own SPI bus and FreeRTOS task, so one dead module can't take down the other three.</p>
+          <ul class="ul"><li>AES-128-CMAC on every frame; FIPS-197 and RFC 4493 vectors run on the target at boot.</li><li>Per-task watchdog that names the task that hung; A/B EEPROM config slots.</li><li>Thirteen real faults documented from the symptom, not the cause.</li></ul>
+          <a class="lnk" href="https://github.com/subhra20/TetraGate" target="_blank" rel="noopener">GitHub ↗</a><a class="lnk" href="https://github.com/subhra20/TetraGate/releases/tag/v1.0.0" target="_blank" rel="noopener">Release v1.0.0 ↗</a></div>
+          <div class="tbl"><table>
+            <caption>Bench capture from the repo. R1's CRC errors are other people's 868.1 MHz traffic arriving below the noise floor.</caption>
+            <thead><tr><th>Radio</th><th>R1</th><th>R2</th><th>R3</th><th>R4</th></tr></thead>
+            <tbody><tr><td>MHz</td><td>868.100</td><td>900.000</td><td>915.000</td><td>880.000</td></tr><tr><td>Accepted</td><td>668</td><td>651</td><td>653</td><td>642</td></tr><tr><td>CRC err</td><td style="color:var(--accent)">221</td><td>0</td><td>0</td><td>0</td></tr><tr><td>RSSI dBm</td><td>−55</td><td>−35</td><td>−62</td><td>−59</td></tr></tbody>
+          </table></div>
+        </div>
+      </details>
+      <details class="row feat">
+        <summary><span class="no">05</span><h3>5G OCT imaging and eye tracking</h3><span class="cat">Medical · Patent granted</span><span class="yr">2023 – 2025</span><span class="pm">+</span><div class="viz"><canvas data-viz="oct" role="img" aria-label="OCT head tracking a moving eye while B-scan layers build up"></canvas></div></summary>
+        <div class="body"><div class="sp"></div>
+          <div><p class="lede">Hardware and firmware lead for an ophthalmic Optical Coherence Tomography device at Artelus, the work behind the ArMAC patent.</p><div class="stack"><span>Motion control</span><span>IR tracking</span><span>5G</span></div></div>
+          <div><ul class="ul"><li>4-axis joystick-driven precision motor control.</li><li>Infrared eye-tracking subsystem for real-time patient fixation.</li><li>5G data offload for remote operation.</li></ul></div>
+        </div>
+      </details>
+      <details class="row feat">
+        <summary><span class="no">06</span><h3>16-cell 48 V battery management</h3><span class="cat">Energy · LVGL</span><span class="yr">2022 – 2023</span><span class="pm">+</span><div class="viz"><canvas data-viz="bms" role="img" aria-label="Sixteen cell voltages with the highest cell balancing, and pack state of charge"></canvas></div></summary>
+        <div class="body"><div class="sp"></div>
+          <div><p class="lede">Firmware for a 16-cell 48 V / 50 A BMS at Adlex with real-time cell balancing, SoC estimation and multi-level fault protection.</p></div>
+          <div><ul class="ul"><li>Wi-Fi dashboard built in LVGL with live voltage, current and temperature.</li><li>Fault protection tiers for over-voltage, under-voltage, over-current and temperature.</li></ul></div>
+        </div>
+      </details>
+      <details class="row feat">
+        <summary><span class="no">07</span><h3>6-channel defence LoRa cluster</h3><span class="cat">Defence · RTOS</span><span class="yr">2022</span><span class="pm">+</span><div class="viz"><canvas data-viz="lora6" role="img" aria-label="GPS field units sending to six parallel LoRa channels"></canvas></div></summary>
+        <div class="body"><div class="sp"></div>
+          <div><p class="lede">An RTOS-based parallel LoRa gateway for border surveillance at Brahmashira Astra Bharat (TLGS Group), plus firmware for a GPS and LoRa wireless-controlled field unit.</p></div>
+          <div><ul class="ul"><li>Simultaneous multi-channel reception with adaptive channel allocation.</li><li>Inter-gateway synchronisation and cloud sync.</li></ul></div>
+        </div>
+      </details>
+      <details class="row feat">
+        <summary><span class="no">08</span><h3>AIoT plant disease and smart spray</h3><span class="cat">Agritech · Edge AI</span><span class="yr">2021 – 2022</span><span class="pm">+</span><div class="viz"><canvas data-viz="aiot" role="img" aria-label="A camera scans crop rows, flags blight and sprays only that plant"></canvas></div></summary>
+        <div class="body"><div class="sp"></div>
+          <div><p class="lede">Edge-AI system at CDAC Mohali that detects crop disease with computer vision in real time and fires precision spray actuators only where needed.</p></div>
+          <div><ul class="ul"><li>Vision model on NVIDIA Jetson-class hardware.</li><li>Actuator control to cut pesticide use.</li></ul></div>
+        </div>
+      </details>
+      <details class="row feat">
+        <summary><span class="no">09</span><h3>STM32 LoRa library for RFM9xW</h3><span class="cat">Open source · HAL</span><span class="yr">2025</span><span class="pm">+</span><div class="viz"><canvas data-viz="lib" role="img" aria-label="LoRa API calls returning status codes beside live SPI traffic"></canvas></div></summary>
+        <div class="body"><div class="sp"></div>
+          <div><p class="lede">A lightweight HAL driver exposing every LoRa parameter, with RSSI estimation and HTTP-style status codes (200, 404, 503, 413). Tested on F407, F429ZI and G030.</p><a class="lnk" href="https://github.com/subhra20/STM32-LoRa-Firmware-for-RFM9XW-Multi-Channel-Gateway-Support" target="_blank" rel="noopener">GitHub ↗</a></div><div></div>
+        </div>
+      </details>
+      <details class="row feat">
+        <summary><span class="no">10</span><h3>RFID and password attendance</h3><span class="cat">CDAC Mohali</span><span class="yr">2021</span><span class="pm">+</span><div class="viz"><canvas data-viz="rfid" role="img" aria-label="Card tap and PIN verified, then a row added to the attendance log"></canvas></div></summary>
+        <div class="body"><div class="sp"></div><div><p class="lede">Dual-authentication attendance tracker with CSV logging and real-time cloud monitoring.</p></div><div></div></div>
+      </details>
+      <details class="row feat">
+        <summary><span class="no">11</span><h3>Smart Watertap Control System</h3><span class="cat">Publication · IJAEM</span><span class="yr">2021</span><span class="pm">+</span><div class="viz"><canvas data-viz="tap" role="img" aria-label="Touch-free tap opening on proximity and metering flow"></canvas></div></summary>
+        <div class="body"><div class="sp"></div><div><p class="lede">International Journal of Advances in Engineering &amp; Management, Vol. 3, Issue 7, July 2021.</p></div><div></div></div>
+      </details>
+      <details class="row feat">
+        <summary><span class="no">12</span><h3>Wise Chatbot Based on AI</h3><span class="cat">Publication · IJSRED</span><span class="yr">2021</span><span class="pm">+</span><div class="viz"><canvas data-viz="bot" role="img" aria-label="Chat replies driven by an intent classifier"></canvas></div></summary>
+        <div class="body"><div class="sp"></div><div><p class="lede">International Journal of Scientific Research &amp; Engineering Development, Vol. 4, Issue 4, Jul–Aug 2021.</p></div><div></div></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PATENT ============ -->
+<section class="sec patent" id="patent" aria-labelledby="patent-h">
+  <div class="wrap pt">
+    <div style="display:grid;gap:22px">
+      <div class="kicker"><b>Patent</b> · Issued 20 Feb 2026</div>
+      <h2 id="patent-h">An ArMAC based system <i>and method thereof</i></h2>
+      <p style="color:var(--ink2);max-width:58ch;font-size:17px">An edge Armature Magnetic Aided Control (ArMAC) based Optical Coherence Tomography system and method for monitoring movement along several axes. It gives the imaging head stronger multi-axis drive, remote operation, and data transfer over a fast network.</p>
+      <div class="ctas"><a class="btn solid" href="https://drive.google.com/file/d/11efp_Fxyoc6KbotMTe9x7Q2PsoDFRmp5/view" target="_blank" rel="noopener">Read the patent ↗</a></div>
+    </div>
+    <div class="seal" aria-hidden="true">
+      <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-84,0 a84,84 0 1,1 168,0 a84,84 0 1,1 -168,0"/></defs><text font-family="JetBrains Mono, monospace" font-size="8.2" letter-spacing="3" fill="#74716a"><textPath href="#circ">GRANTED · OPTICAL COHERENCE TOMOGRAPHY · MULTI-AXIS DRIVE · REMOTE OPERATION · </textPath></text></svg>
+      <div class="in"><span class="mono mute">Application No.</span><span class="big">202441061476</span><span class="mono" style="color:var(--accent)">ArMAC · OCT</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JOURNEY ============ -->
+<section class="journey" id="journey" aria-label="Journey: education and work" style="--n:7">
+  <div class="stage" id="stage">
+    <div class="ghost" id="ghost" aria-hidden="true">2014</div>
+    <canvas id="studio" aria-hidden="true"></canvas>
+    <div class="chap" id="chap" aria-live="polite">
+      <div class="kicker" id="c-kind"><b>Diploma</b> · Education</div>
+      <div class="logo"><img id="c-logo" src="img/kei.png" alt="Kingston Educational Institute logo"></div>
+      <h3 id="c-title">Electronics &amp; Telecommunication</h3>
+      <div class="org" id="c-org">Kingston Polytechnic College, Kolkata</div>
+      <p class="d" id="c-desc">Where it started: analog and digital electronics, communication systems and the first circuits on a breadboard.</p>
+      <div class="when" id="c-when">2014 – 2017 · Grade 70.2</div>
+    </div>
+    <div class="minimap" aria-hidden="true">
+      <svg id="mini" viewBox="0 0 100 110"></svg>
+      <span class="cap" id="c-city">Kolkata</span>
+    </div>
+    <div class="rail"><div class="wrap" id="rail"></div></div>
+  </div>
+</section>
+
+<!-- ============ NOW BUILDING ============ -->
+<section class="sec" id="building" aria-labelledby="build-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="build-h">Now<br><i>building</i></h2>
+      <p>Work in progress on my own bench, outside the day job. The STM32N6 projects lead; the rest grow out of problems I've already hit in production.</p>
+    </div>
+    <div class="builds">
+      <article class="build n6">
+        <div class="top"><span class="kicker"><b>N6-01</b> · STM32N6570-DK</span><span class="kicker" style="color:var(--accent)">Imaging DSP</span></div>
+        <h3>Edge vision pipeline</h3>
+        <p>A camera-to-decision pipeline on one chip: MIPI CSI-2 sensor into the on-chip ISP, Helium-accelerated DSP for denoise, gamma and edge enhancement, then inference on the Neural-ART NPU with results drawn live on the LCD.</p>
+        <div class="track"><div class="done"><i></i><span>Spec</span></div><div class="now"><i></i><span>Prototype</span></div><div><i></i><span>Optimise</span></div><div><i></i><span>Publish</span></div></div>
+        <dl><dt>Core</dt><dd>Cortex-M55 @ 800 MHz, Helium MVE</dd><dt>Blocks</dt><dd>DCMIPP / ISP, Neural-ART, LTDC</dd><dt>Goal</dt><dd>Full pipeline at camera frame rate</dd></dl>
+      </article>
+      <article class="build n6">
+        <div class="top"><span class="kicker"><b>N6-02</b> · STM32N6570-DK</span><span class="kicker" style="color:var(--accent)">Audio DSP</span></div>
+        <h3>Real-time audio processing</h3>
+        <p>Digital MEMS microphones into the N6's audio filters, CMSIS-DSP FIR and IIR chains on Helium for noise suppression and beamforming, keyword spotting on the NPU, and clean output through the SAI codec.</p>
+        <div class="track"><div class="done"><i></i><span>Spec</span></div><div class="now"><i></i><span>Prototype</span></div><div><i></i><span>Optimise</span></div><div><i></i><span>Publish</span></div></div>
+        <dl><dt>Input</dt><dd>PDM MEMS mics</dd><dt>DSP</dt><dd>CMSIS-DSP on Helium, NPU KWS</dd><dt>Goal</dt><dd>Low-latency processing, measured per block</dd></dl>
+      </article>
+      <article class="build">
+        <div class="top"><span class="kicker"><b>B-03</b> · LoRa tooling</span></div>
+        <h3>LinkDoctor</h3>
+        <p>A pocket tool that finds a silent LoRa node by sweeping frequency, spreading factor, bandwidth, coding rate and sync word, then reports which setting was wrong.</p>
+        <div class="track"><div class="done"><i></i><span>Spec</span></div><div class="now"><i></i><span>Prototype</span></div><div><i></i><span>Field test</span></div><div><i></i><span>Release</span></div></div>
+        <dl><dt>Base</dt><dd>Sweep firmware on TetraGate hardware</dd></dl>
+      </article>
+      <article class="build">
+        <div class="top"><span class="kicker"><b>B-04</b> · Platform</span></div>
+        <h3>OpenFOTA</h3>
+        <p>An open, drop-in bootloader kit: dual-bank A/B with rollback, signed delta updates over LoRa, NB-IoT or Wi-Fi, and a small dashboard to stage releases to a fleet.</p>
+        <div class="track"><div class="done"><i></i><span>Spec</span></div><div class="now"><i></i><span>Port</span></div><div><i></i><span>Field test</span></div><div><i></i><span>Release</span></div></div>
+        <dl><dt>Targets</dt><dd>STM32, Renesas RA, ESP32</dd></dl>
+      </article>
+      <article class="build">
+        <div class="top"><span class="kicker"><b>B-05</b> · Test infrastructure</span></div>
+        <h3>Ghost Bench</h3>
+        <p>Record a real board's SPI, I²C and UART traffic once with a logic analyser, then replay it against new firmware in CI. Hardware-in-the-loop testing without the hardware plugged in.</p>
+        <div class="track"><div class="done"><i></i><span>Spec</span></div><div class="now"><i></i><span>Capture</span></div><div><i></i><span>Replay</span></div><div><i></i><span>Release</span></div></div>
+        <dl><dt>Runner</dt><dd>QEMU / Renode</dd></dl>
+      </article>
+      <article class="build">
+        <div class="top"><span class="kicker"><b>B-06</b> · Energy</span></div>
+        <h3>Cell Passport</h3>
+        <p>A BMS add-on that logs each cell's life in wear-levelled flash and exposes a signed health report over BLE or QR, so second-life EV packs can be traded with real data.</p>
+        <div class="track"><div class="now"><i></i><span>Spec</span></div><div><i></i><span>Prototype</span></div><div><i></i><span>Field test</span></div><div><i></i><span>Release</span></div></div>
+        <dl><dt>Base</dt><dd>My 48 V BMS firmware</dd></dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAB AND RESEARCH ============ -->
+<section class="sec" id="bench" aria-labelledby="bench-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="bench-h">Lab &amp;<br><i>research</i></h2>
+      <p>Research, test and prototyping work I take on directly, run on my own bench. Pick a study to see what it delivers and the instruments behind it.</p>
+    </div>
+    <div class="lab">
+      <div class="studies" id="studies" role="tablist" aria-label="Research and test work"></div>
+      <div class="labright">
+        <div class="benchview"><canvas id="bench3d" aria-hidden="true"></canvas><span class="nm" id="gear-name">Oscilloscope</span><span class="cap" id="gear-cap">DSO · MSO</span></div>
+        <div class="kicker" style="margin:16px 0 10px"><b>Instruments</b> · tap to inspect</div>
+        <div class="chips" id="gear"></div>
+      </div>
+    </div>
+    <div class="record">
+      <div class="kicker"><b>Research record</b></div>
+      <div class="rgrid">
+        <a href="#patent"><span class="mono mute">Patent · granted 2026</span><b>ArMAC multi-axis OCT system</b><span>No. 202441061476</span></a>
+        <a href="#work"><span class="mono mute">Paper · IJAEM 2021</span><b>Smart Watertap Control System</b><span>Vol. 3, Issue 7</span></a>
+        <a href="#work"><span class="mono mute">Paper · IJSRED 2021</span><b>Wise Chatbot Based on AI</b><span>Vol. 4, Issue 4</span></a>
+        <a href="https://www.linkedin.com/pulse/unlocking-power-w25q-flash-memory-deep-dive-firmware-majumder-knhhc/" target="_blank" rel="noopener"><span class="mono mute">Article</span><b>W25Q flash deep dive</b><span>SPI flash firmware ↗</span></a>
+        <a href="https://github.com/subhra20/TetraGate" target="_blank" rel="noopener"><span class="mono mute">Open data</span><b>TetraGate bench captures</b><span>Four-radio RF results ↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="sec" id="hire" aria-labelledby="hire-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="hire-h">Freelance &amp;<br><i>contract</i></h2>
+      <p>Alongside full-time roles, I take fixed-scope and hourly work through Upwork so milestones and payment are protected on both sides. Pricing depends on the job, so tell me about it and I'll quote.</p>
+    </div>
+    <div class="svc">
+      <article class="gig"><span class="c">Gateways</span><h3>Industrial protocol gateways</h3><ul><li>Modbus RTU/TCP, RS-232, RS-485, SDI-12</li><li>Embedded web configuration</li><li>Fail-safe settings and event logs</li></ul><div class="f"><span>Contact for pricing</span><a href="https://www.upwork.com/freelancers/~0128662c9844906911" target="_blank" rel="noopener">Upwork ↗</a></div></article>
+      <article class="gig"><span class="c">Updates</span><h3>FOTA bootloader and secure OTA</h3><ul><li>Dual-bank A/B with rollback</li><li>CRC-32 checks, AES-256 images</li><li>HTTP, MQTT, BLE or LoRa delivery</li></ul><div class="f"><span>Contact for pricing</span><a href="https://www.upwork.com/freelancers/~0128662c9844906911" target="_blank" rel="noopener">Upwork ↗</a></div></article>
+      <article class="gig"><span class="c">Edge AI</span><h3>STM32N6 vision and audio</h3><ul><li>Camera ISP and DSP pipelines</li><li>Model deployment on Neural-ART</li><li>Helium-optimised CMSIS-DSP</li></ul><div class="f"><span>Contact for pricing</span><a href="https://www.upwork.com/freelancers/~0128662c9844906911" target="_blank" rel="noopener">Upwork ↗</a></div></article>
+      <article class="gig"><span class="c">Wireless</span><h3>BLE and LoRa systems</h3><ul><li>STM32WBA BLE, custom GATT and JSON protocols</li><li>LoRa nodes, multi-channel gateways</li><li>Range and power budgets</li></ul><div class="f"><span>Contact for pricing</span><a href="https://www.upwork.com/freelancers/~0128662c9844906911" target="_blank" rel="noopener">Upwork ↗</a></div></article>
+      <article class="gig"><span class="c">RTOS</span><h3>RTOS architecture and porting</h3><ul><li>ThreadX, NetX Duo, FileX, USBX, FreeRTOS</li><li>Bare-metal to RTOS migrations</li><li>Watchdogs, timing, stack analysis</li></ul><div class="f"><span>Contact for pricing</span><a href="https://www.upwork.com/freelancers/~0128662c9844906911" target="_blank" rel="noopener">Upwork ↗</a></div></article>
+      <article class="gig"><span class="c">Rescue</span><h3>Debugging and code review</h3><ul><li>Hard faults, lockups, silent links</li><li>Fault-register and trace analysis</li><li>A written root cause, not only a patch</li></ul><div class="f"><span>Contact for pricing</span><a href="https://www.upwork.com/freelancers/~0128662c9844906911" target="_blank" rel="noopener">Upwork ↗</a></div></article>
+    </div>
+    <div class="brief">
+      <div class="l"><span class="kicker"><b>Project brief</b></span><h3>Write the brief here, send it on Upwork.</h3><p>Fill this in and the page formats it as a brief. Copy it, then paste it into an Upwork message so the job starts with everything I need.</p></div>
+      <form id="briefform" novalidate>
+        <div class="r2">
+          <label for="f-type">What do you need?<select id="f-type"><option>Industrial gateway</option><option>FOTA bootloader / OTA</option><option>STM32N6 vision or audio</option><option>BLE or LoRa system</option><option>RTOS architecture</option><option>Debugging rescue</option><option>Something else</option></select></label>
+          <label for="f-mcu">MCU or board<input id="f-mcu" placeholder="e.g. STM32WBA55, RA6M4"></label>
+        </div>
+        <div class="r2">
+          <label for="f-budget">Budget<select id="f-budget"><option>Not sure yet</option><option>Under $500</option><option>$500 – $1,500</option><option>$1,500 – $5,000</option><option>$5,000+</option><option>Hourly</option></select></label>
+          <label for="f-when">Timeline<select id="f-when"><option>This week</option><option>2 – 4 weeks</option><option>1 – 3 months</option><option>Flexible</option></select></label>
+        </div>
+        <label for="f-desc">Describe the problem<textarea id="f-desc" placeholder="What should the device do, what already works, and where does it fail?"></textarea></label>
+        <div class="ctas"><button class="btn solid" type="submit">Copy brief</button><a class="btn" href="https://www.upwork.com/freelancers/~0128662c9844906911" target="_blank" rel="noopener">Open Upwork profile ↗</a></div>
+        <div class="msg" id="formmsg" role="status"></div>
+        <textarea id="briefout" hidden readonly aria-label="Formatted brief"></textarea>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ POSTS ============ -->
+<section class="sec" id="posts" aria-labelledby="posts-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2 id="posts-h">From<br><i>LinkedIn</i></h2><p>Build notes, failures and write-ups. <a href="https://www.linkedin.com/in/subhrajit-majumder-260218127/recent-activity/all/" target="_blank" rel="noopener" style="color:var(--accent)">All posts ↗</a></p></div>
+    <div class="posts" id="postlist"><div class="empty">Loading posts…</div></div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section class="sec" aria-labelledby="skills-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="kicker" id="skills-h" style="margin-bottom:20px"><b>Toolbench</b></div>
+    <div class="skills">
+      <div><h4>Languages</h4><p>Embedded C, C++</p></div>
+      <div><h4>MCUs</h4><p>STM32 (N6, WBA, F4, G0), Renesas RA/RX, ESP32</p></div>
+      <div><h4>RTOS</h4><p>Azure RTOS / ThreadX, NetX Duo, FileX, USBX, FreeRTOS</p></div>
+      <div><h4>Protocols</h4><p>Modbus RTU/TCP, RS-232/485, SDI-12, BLE, LoRa, CAN, SPI, I²C</p></div>
+      <div><h4>Security</h4><p>AES-256, AES-CMAC, CRC-32, secure boot, OTA auth</p></div>
+      <div><h4>Memory</h4><p>Data flash, NOR/QSPI, EEPROM, wear-levelling, dual-bank</p></div>
+      <div><h4>Edge AI and DSP</h4><p>Neural-ART NPU, CMSIS-DSP, Helium, Jetson</p></div>
+      <div><h4>Toolchains</h4><p>e2 studio, STM32CubeIDE, Keil MDK, LVGL, Git</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <div class="kicker"><b>Contact</b> · roles, research collaborations and projects</div>
+    <h2 id="contact-h" style="margin-top:18px">Let's build<br><i>something.</i></h2>
+    <div class="cgrid">
+      <div><span class="mono mute">Email</span><span class="v" id="mail">subhrajitkpc@gmail.com</span><div class="act"><a class="btn solid" href="mailto:subhrajitkpc@gmail.com?subject=Hello%20Subhrajit">Write an email ↗</a><a class="btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=subhrajitkpc@gmail.com&amp;su=Hello%20Subhrajit" target="_blank" rel="noopener">Use Gmail ↗</a><button class="btn" id="copymail" type="button">Copy email</button></div></div>
+      <a href="https://www.linkedin.com/in/subhrajit-majumder-260218127" target="_blank" rel="noopener"><span class="mono mute">LinkedIn</span><span class="v">subhrajit-majumder ↗</span><span class="mono mute">4,972 followers</span></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Subhrajit Majumder · Kolkata, India</span><span>Logos belong to their owners, taken from their official websites. <a href="https://github.com/subhra20" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.upwork.com/freelancers/~0128662c9844906911" target="_blank" rel="noopener">Upwork</a></span></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+"use strict";
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hasGL=(()=>{try{const c=document.createElement('canvas');return typeof THREE!=='undefined'&&!!(c.getContext('webgl'));}catch(e){return false}})();
+function onVisible(el,cb){let v=false;new IntersectionObserver(e=>{v=e[0].isIntersecting;cb&&cb(v);},{threshold:0}).observe(el);return()=>v;}
+function glowTex(){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.25,'rgba(255,255,255,.55)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);}
+
+/* top bar solid after hero */
+const bar=document.getElementById('bar');
+addEventListener('scroll',()=>{bar.classList.toggle('solid',scrollY>innerHeight*0.6);document.getElementById('wordmark').style.setProperty('--wy',(scrollY*0.35)+'px');},{passive:true});
+
+/* =========================================================
+   HERO: portrait of ~110k light points with depth
+   ========================================================= */
+function initFace(){
+  const canvas=document.getElementById('face');const hero=canvas.parentElement;
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:false,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(30,1,0.1,100);camera.position.set(0,0,14);
+  const img=new Image();const img2=new Image();img2.onload=img2.onerror=()=>{img.src='img/face.png';};img2.src='img/facecol.png';
+  img.onload=()=>{
+    const W=img.naturalWidth,H=img.naturalHeight;
+    const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(img,0,0);
+    const d=g.getImageData(0,0,W,H).data;let cd=null;try{if(img2.naturalWidth){g.clearRect(0,0,W,H);g.drawImage(img2,0,0,W,H);cd=g.getImageData(0,0,W,H).data;}}catch(e){}
+    const N=innerWidth<700?60000:110000;
+    const colA=new Float32Array(N*3),pos=new Float32Array(N*3),lum=new Float32Array(N),rnd=new Float32Array(N*3),scat=new Float32Array(N*3);
+    const S=7.2/W; let k=0,guard=0;
+    while(k<N&&guard<N*30){
+      guard++;
+      const x=Math.random()*W,y=Math.random()*H;const i=((y|0)*W+(x|0))*4;
+      const a=d[i+3]/255;if(a<0.5)continue;
+      const L=d[i]/255,D=d[i+1]/255;
+      if(Math.random()>0.22+(1.0-L)*0.78)continue;
+      pos[k*3]=(x-W/2)*S;pos[k*3+1]=-(y-H*0.47)*S;pos[k*3+2]=D*1.9+(Math.random()-.5)*0.05;
+      if(cd){let r=cd[i]/255,gg=cd[i+1]/255,b=cd[i+2]/255;const m=(r+gg+b)/3;r=m+(r-m)*2.0;gg=m+(gg-m)*2.0;b=m+(b-m)*2.0;const dk=.62;colA[k*3]=Math.max(0,Math.min(1,r*dk));colA[k*3+1]=Math.max(0,Math.min(1,gg*dk));colA[k*3+2]=Math.max(0,Math.min(1,b*dk));}else{colA[k*3]=.08;colA[k*3+1]=.08;colA[k*3+2]=.09;}
+      lum[k]=1.0-L;rnd[k*3]=Math.random();rnd[k*3+1]=Math.random();rnd[k*3+2]=Math.random();
+      const th=Math.random()*Math.PI*2,r=6+Math.random()*10;
+      scat[k*3]=Math.cos(th)*r;scat[k*3+1]=(Math.random()-.5)*14;scat[k*3+2]=Math.sin(th)*r-4;
+      k++;
+    }
+    const geo=new THREE.BufferGeometry();
+    geo.setAttribute('position',new THREE.BufferAttribute(pos.subarray(0,k*3),3));
+    geo.setAttribute('aLum',new THREE.BufferAttribute(lum.subarray(0,k),1));geo.setAttribute('aCol',new THREE.BufferAttribute(colA.subarray(0,k*3),3));
+    geo.setAttribute('aRnd',new THREE.BufferAttribute(rnd.subarray(0,k*3),3));
+    geo.setAttribute('aScat',new THREE.BufferAttribute(scat.subarray(0,k*3),3));
+    const TRAIL=10;
+    const uni={uTime:{value:0},uIntro:{value:reduce?1:0},uMouse:{value:new THREE.Vector2(99,99)},uLight:{value:0},
+      uTrail:{value:Array.from({length:TRAIL},()=>new THREE.Vector3(99,99,0))},
+      uClick:{value:new THREE.Vector3(99,99,-10)},uRot:{value:new THREE.Vector2()},uPR:{value:renderer.getPixelRatio()},uSize:{value:1}};
+    const mat=new THREE.ShaderMaterial({uniforms:uni,transparent:true,depthWrite:false,blending:THREE.NormalBlending,
+      vertexShader:`
+        uniform float uTime,uIntro,uLight,uPR,uSize;uniform vec2 uMouse,uRot;uniform vec3 uTrail[${TRAIL}];uniform vec3 uClick;
+        attribute float aLum;attribute vec3 aRnd,aScat,aCol;varying float vB;varying float vA;varying float vL;varying vec3 vC;
+        void main(){
+          vec3 p=position;
+          // head turn around a pivot behind the face
+          vec3 piv=vec3(0.0,0.6,0.6);vec3 q=p-piv;
+          float cy=cos(uRot.x),sy=sin(uRot.x);q=vec3(cy*q.x+sy*q.z,q.y,-sy*q.x+cy*q.z);
+          float cx=cos(uRot.y),sx=sin(uRot.y);q=vec3(q.x,cx*q.y-sx*q.z,sx*q.y+cx*q.z);
+          p=q+piv;
+          // assemble
+          float t=clamp(uIntro*1.6-aRnd.x*0.6,0.0,1.0);t=1.0-pow(1.0-t,3.0);
+          p=mix(aScat,p,t);
+          // cursor punches a hole that heals with a wobble
+          float glow=0.0;
+          for(int i=0;i<${TRAIL};i++){vec3 tr=uTrail[i];vec2 dv=p.xy-tr.xy;float dd=length(dv);
+            float f=tr.z*smoothstep(0.75,0.0,dd);p.xy+=normalize(dv+1e-4)*f*0.42;p.z+=abs(f)*0.5;glow+=abs(f);}
+          // click ripple
+          float age=uTime-uClick.z;float rd=length(p.xy-uClick.xy);
+          float wave=sin(rd*7.0-age*11.0)*exp(-age*1.6)*smoothstep(age*3.6+0.3,age*3.6-0.9,rd)*step(0.0,age);
+          p.z+=wave*0.55;
+          // breathing shimmer
+          p+=(aRnd-0.5)*0.012*sin(uTime*1.5+aRnd.y*30.0);
+          float light=uLight*smoothstep(1.6,0.0,length(p.xy-uMouse));
+          float gt=clamp(0.5+position.x*0.16+position.y*0.12,0.0,1.0);
+          vec3 gcol=mix(vec3(0.04,0.49,0.53),vec3(0.18,0.44,0.88),smoothstep(0.0,0.35,gt));
+          gcol=mix(gcol,vec3(0.48,0.31,0.85),smoothstep(0.35,0.65,gt));gcol=mix(gcol,vec3(0.89,0.33,0.25),smoothstep(0.65,1.0,gt));
+          vC=mix(aCol,gcol*(0.7+aLum*0.3),0.6)*(1.05-aLum*0.35);vB=0.4+aLum*0.75+abs(wave)*0.5+glow*0.4;vL=clamp(light+abs(wave)*1.2+glow*0.8,0.0,1.0);
+          vA=smoothstep(-3.6,-1.9,position.y)*t;
+          vec4 mv=modelViewMatrix*vec4(p,1.0);
+          gl_PointSize=(0.9+aRnd.z*1.3)*uSize*uPR*(14.0/-mv.z);
+          gl_Position=projectionMatrix*mv;
+        }`,
+      fragmentShader:`
+        varying float vB;varying float vA;varying float vL;varying vec3 vC;
+        void main(){vec2 c=gl_PointCoord-0.5;float d=length(c);if(d>0.5)discard;
+          float a=smoothstep(0.5,0.1,d)*vA*clamp(vB*0.85,0.0,0.95);gl_FragColor=vec4(mix(vC,vec3(0.05,0.62,0.68),vL*0.85),a);}`});
+    const pts=new THREE.Points(geo,mat);scene.add(pts);
+    let Wc=1,Hc=1;
+    function resize(){Wc=hero.clientWidth;Hc=hero.clientHeight;renderer.setSize(Wc,Hc,false);camera.aspect=Wc/Hc;camera.updateProjectionMatrix();
+      const narrow=Wc<700;pts.position.set(0,narrow?0.9:0.35,0);camera.position.z=narrow?(15/Math.max(.55,Wc/Hc))*0.62:14;uni.uSize.value=narrow?0.85:1;}
+    resize();addEventListener('resize',resize);
+    // pointer → world plane z≈1
+    const ray=new THREE.Raycaster(),plane=new THREE.Plane(new THREE.Vector3(0,0,1),-1),hit=new THREE.Vector3(),ndc=new THREE.Vector2();
+    let tgt=new THREE.Vector2(),hasPtr=false,lastPush=0;const trail=[];
+    function toWorld(e){const r=canvas.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1));ray.setFromCamera(ndc,camera);ray.ray.intersectPlane(plane,hit);return new THREE.Vector2(hit.x-pts.position.x,hit.y-pts.position.y);}
+    hero.addEventListener('pointermove',e=>{const w=toWorld(e);uni.uMouse.value.copy(w);hasPtr=true;tgt.set(ndc.x,ndc.y);
+      const now=performance.now();if(now-lastPush>45&&!reduce){trail.push({x:w.x,y:w.y,b:uni.uTime.value});if(trail.length>10)trail.shift();lastPush=now;}});
+    hero.addEventListener('pointerleave',()=>{hasPtr=false;tgt.set(0,0);});
+    hero.addEventListener('pointerdown',e=>{const w=toWorld(e);uni.uClick.value.set(w.x,w.y,uni.uTime.value);});
+    const vis=onVisible(hero);const clock=new THREE.Clock();
+    (function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta(),.05);if(!vis())return;
+      uni.uTime.value+=dt;if(uni.uIntro.value<1)uni.uIntro.value=Math.min(1,uni.uIntro.value+dt*0.45);
+      const rx=reduce?0:tgt.x*0.42,ry=reduce?0:-tgt.y*0.22;
+      uni.uRot.value.x+=(rx-uni.uRot.value.x)*0.06;uni.uRot.value.y+=(ry-uni.uRot.value.y)*0.06;
+      uni.uLight.value+=((hasPtr?1:0)-uni.uLight.value)*0.08;
+      for(let i=0;i<10;i++){const tr=trail[i];const u=uni.uTrail.value[i];
+        if(tr){const age=uni.uTime.value-tr.b;u.set(tr.x,tr.y,Math.exp(-age*2.4)*Math.cos(age*10.0));}else u.set(99,99,0);}
+      if(!reduce&&!hasPtr){uni.uRot.value.x+=Math.sin(uni.uTime.value*0.3)*0.0006;}
+      renderer.render(scene,camera);})();
+  };
+}
+
+/* =========================================================
+   BAND: STM32N6 board with live traces
+   ========================================================= */
+function initBoard(){
+  const canvas=document.getElementById('board');const host=canvas.parentElement;
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputEncoding=THREE.sRGBEncoding;
+  const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xf3f1ec,16,34);
+  const camera=new THREE.PerspectiveCamera(36,1,.1,100);
+  const BW=14,BD=9,TW=2048,TH=1316;const toW=(px,py)=>[(px/TW-.5)*BW,(py/TH-.5)*BD];
+  const cv=document.createElement('canvas');cv.width=TW;cv.height=TH;const g=cv.getContext('2d');
+  g.fillStyle='#f6f4ee';g.fillRect(0,0,TW,TH);
+  for(let i=0;i<5000;i++){g.fillStyle='rgba(60,50,30,'+(Math.random()*.02)+')';g.fillRect(Math.random()*TW,Math.random()*TH,2,2);}
+  const cx=TW/2,cy=TH/2,half=190,n=14,paths=[],pins=[];const sp=(2*half-48)/(n-1);
+  for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){for(let i=0;i<n;i++){const off=-half+24+i*sp;pins.push([dx,dy,off]);const s=Math.sign(off)||1;
+    const sx=cx+dx*(half+18)+dy*off,sy=cy+dy*(half+18)+dx*off;const L1=24+Math.random()*80;const p1=[sx+dx*L1,sy+dy*L1];const L2=Math.abs(off)*.9+Math.random()*120;
+    let p2=[p1[0]+dx*L2+dy*s*L2,p1[1]+dy*L2+dx*s*L2];p2=[Math.max(60,Math.min(TW-60,p2[0])),Math.max(60,Math.min(TH-60,p2[1]))];
+    const edge=dx?(dx>0?TW-70:70):(dy>0?TH-70:70);const cur=dx?p2[0]:p2[1];const L3=Math.max(30,Math.abs(edge-cur)*(.35+Math.random()*.65));paths.push([[sx,sy],p1,p2,[p2[0]+dx*L3,p2[1]+dy*L3]]);}}
+  g.lineCap='round';g.lineJoin='round';
+  for(const p of paths){g.strokeStyle='rgba(201,134,26,.9)';g.lineWidth=5;g.beginPath();g.moveTo(p[0][0],p[0][1]);for(let i=1;i<4;i++)g.lineTo(p[i][0],p[i][1]);g.stroke();const e=p[3];g.fillStyle='#d9a036';g.beginPath();g.arc(e[0],e[1],10,0,7);g.fill();g.fillStyle='#f6f4ee';g.beginPath();g.arc(e[0],e[1],4,0,7);g.fill();}
+  g.fillStyle='#c9cfd4';for(const [dx,dy,off] of pins){const x=cx+dx*(half+8)+dy*off,y=cy+dy*(half+8)+dx*off;dx?g.fillRect(x-14,y-5,28,10):g.fillRect(x-5,y-14,10,28);}
+  const mods=[[-1,-1,'MIPI CSI-2 CAMERA'],[1,-1,'SAI AUDIO CODEC'],[1,1,'ETH RMII'],[-1,1,'OCTO-SPI FLASH']];
+  g.font='600 22px "JetBrains Mono", monospace';
+  for(const [sx,sy,l] of mods){const mx=cx+sx*700,my=cy+sy*400;g.strokeStyle='rgba(21,21,21,.45)';g.lineWidth=3;g.strokeRect(mx-130,my-130,260,260);g.fillStyle=['#0a7c86','#7b4fd8','#2f6fe0','#e2553f'][mods.findIndex(m=>m[2]===l)];g.fillText(l,mx-125,my+(sy>0?-150:170));}
+  g.fillStyle='rgba(21,21,21,.7)';g.fillText('U1  STM32N657X0H3Q',cx-130,cy-half-60);
+  g.font='600 18px "JetBrains Mono", monospace';g.fillText('STM32N6570-DK  ·  SUBHRAJIT MAJUMDER  ·  KOLKATA IN',70,TH-40);g.fillText('NEURAL-ART NPU · HELIUM DSP',TW-420,48);
+  for(const [x,y] of [[50,50],[TW-50,50],[50,TH-50],[TW-50,TH-50]]){g.strokeStyle='#d6b06a';g.lineWidth=8;g.beginPath();g.arc(x,y,22,0,7);g.stroke();}
+  const tex=new THREE.CanvasTexture(cv);tex.encoding=THREE.sRGBEncoding;tex.anisotropy=renderer.capabilities.getMaxAnisotropy();
+  const root=new THREE.Group();scene.add(root);
+  const side=new THREE.MeshStandardMaterial({color:0xe4dfd3,roughness:.7});
+  root.add(new THREE.Mesh(new THREE.BoxGeometry(BW,.16,BD),[side,side,new THREE.MeshStandardMaterial({map:tex,roughness:.55,metalness:.15}),side,side,side]));
+  const Y=.08;
+  const lc=document.createElement('canvas');lc.width=lc.height=512;const lg=lc.getContext('2d');lg.fillStyle='#121316';lg.fillRect(0,0,512,512);
+  lg.fillStyle='#2a2d31';lg.beginPath();lg.arc(60,60,18,0,7);lg.fill();lg.fillStyle='#a3abb3';lg.font='700 70px "JetBrains Mono", monospace';lg.fillText('STM32N6',80,230);
+  lg.font='500 30px "JetBrains Mono", monospace';lg.fillText('N657X0H3Q',140,290);lg.fillText('Cortex-M55',140,340);lg.font='500 22px "JetBrains Mono", monospace';lg.fillStyle='#6b737b';lg.fillText('NEURAL-ART  2611',130,420);
+  const ct=new THREE.CanvasTexture(lc);ct.encoding=THREE.sRGBEncoding;const cs=new THREE.MeshStandardMaterial({color:0x15171a,roughness:.5});
+  const cw=(2*half)/TW*BW;const chip=new THREE.Mesh(new THREE.BoxGeometry(cw,.24,cw),[cs,cs,new THREE.MeshStandardMaterial({map:ct,roughness:.45}),cs,cs,cs]);chip.position.y=Y+.15;root.add(chip);
+  const legs=new THREE.InstancedMesh(new THREE.BoxGeometry(.16,.05,.06),new THREE.MeshStandardMaterial({color:0xc9cfd4,metalness:.9,roughness:.3}),pins.length);
+  const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),one=new THREE.Vector3(1,1,1),up=new THREE.Vector3(0,1,0);
+  pins.forEach(([dx,dy,off],i)=>{const [wx,wz]=toW(cx+dx*(half+8)+dy*off,cy+dy*(half+8)+dx*off);q.setFromAxisAngle(up,dx?0:Math.PI/2);m4.compose(new THREE.Vector3(wx,Y+.04,wz),q,one);legs.setMatrixAt(i,m4);});root.add(legs);
+  // modules: camera (lens), codec (chip + jack), ethernet (RJ45), flash (chip)
+  const black=new THREE.MeshStandardMaterial({color:0x17191c,roughness:.5}),metal=new THREE.MeshStandardMaterial({color:0xbfc5ca,metalness:.95,roughness:.28}),gl=new THREE.MeshStandardMaterial({color:0x0b0c10,metalness:.6,roughness:.1});
+  mods.forEach(([sx,sy],i)=>{const [wx,wz]=toW(cx+sx*700,cy+sy*400);const s=260/TW*BW;
+    if(i===0){const b=new THREE.Mesh(new THREE.BoxGeometry(s*.7,.35,s*.7),black);b.position.set(wx,Y+.18,wz);root.add(b);const l=new THREE.Mesh(new THREE.CylinderGeometry(.32,.36,.45,32),black);l.position.set(wx,Y+.55,wz);root.add(l);const gls=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.02,32),gl);gls.position.set(wx,Y+.78,wz);root.add(gls);}
+    else if(i===2){const b=new THREE.Mesh(new THREE.BoxGeometry(s*.8,.55,s*.7),metal);b.position.set(wx,Y+.28,wz);root.add(b);const h=new THREE.Mesh(new THREE.BoxGeometry(s*.5,.32,.05),black);h.position.set(wx,Y+.3,wz+s*.36);root.add(h);}
+    else{const b=new THREE.Mesh(new THREE.BoxGeometry(s*.6,.12,s*.6),black);b.position.set(wx,Y+.07,wz);root.add(b);if(i===1){const j=new THREE.Mesh(new THREE.CylinderGeometry(.14,.14,.4,20),black);j.rotation.z=Math.PI/2;j.position.set(wx+s*.45,Y+.15,wz);root.add(j);}}
+  });
+  const parts=new THREE.InstancedMesh(new THREE.BoxGeometry(.17,.07,.09),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.5}),170);const col=new THREE.Color();let k=0;
+  while(k<170){const x=(Math.random()-.5)*(BW-1),z=(Math.random()-.5)*(BD-1);if(Math.abs(x)<2.1&&Math.abs(z)<2.1)continue;let near=false;for(const [sx,sy] of mods){const [wx,wz]=toW(cx+sx*700,cy+sy*400);if(Math.abs(x-wx)<1.1&&Math.abs(z-wz)<1.1)near=true;}if(near)continue;
+    q.setFromAxisAngle(up,Math.random()<.5?0:Math.PI/2);m4.compose(new THREE.Vector3(x,Y+.035,z),q,one);parts.setMatrixAt(k,m4);col.set([0x1d1f22,0x1d1f22,0x8a5a2b,0x2f6fe0,0xe2553f,0x0a7c86][(Math.random()*6)|0]);parts.setColorAt(k,col);k++;}
+  root.add(parts);
+  const gt=glowTex();const wp=paths.map(p=>{const pts=p.map(([x,y])=>{const [a,b]=toW(x,y);return new THREE.Vector3(a,Y+.03,b);});const lens=[];let L=0;for(let i=1;i<pts.length;i++){const l=pts[i].distanceTo(pts[i-1]);lens.push(l);L+=l;}return{pts,lens,L};});
+  const pulses=[];for(let i=0;i<50;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:gt,color:Math.random()<.3?0xd08a1e:0x16c4d4,blending:THREE.NormalBlending,depthWrite:false,transparent:true}));s.scale.set(.42,.42,1);root.add(s);pulses.push({s,p:wp[(Math.random()*wp.length)|0],d:Math.random(),v:.5+Math.random()*.9,o:Math.random()<.5});}
+  const along=(p,d)=>{let r=d*p.L;for(let i=0;i<p.lens.length;i++){if(r<=p.lens[i])return new THREE.Vector3().lerpVectors(p.pts[i],p.pts[i+1],r/p.lens[i]);r-=p.lens[i];}return p.pts[p.pts.length-1].clone();};
+  scene.add(new THREE.AmbientLight(0xffffff,.9));const key=new THREE.DirectionalLight(0xffffff,.9);key.position.set(5,10,6);scene.add(key);
+  const l1=new THREE.PointLight(0xffd59a,.9,14);l1.position.set(-3,2.5,2);scene.add(l1);const l2=new THREE.PointLight(0x8fe3ef,1.1,14);l2.position.set(4,2.5,-2);scene.add(l2);
+  let W=1,H=1;function resize(){W=host.clientWidth;H=host.clientHeight;renderer.setSize(W,H,false);camera.aspect=W/H;camera.updateProjectionMatrix();}resize();addEventListener('resize',resize);
+  let mx=0,my=0,drag=false,lx=0,yaw=0;host.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;if(drag){yaw+=(e.clientX-lx)*.005;lx=e.clientX;}});
+  canvas.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;});addEventListener('pointerup',()=>drag=false);
+  const vis=onVisible(host);const clock=new THREE.Clock();let t=0;
+  (function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta(),.05);if(!vis())return;if(!reduce)t+=dt;
+    const r=host.getBoundingClientRect();const p=Math.max(0,Math.min(1,1-(r.top+r.height)/(innerHeight+r.height)));
+    camera.position.set(mx*1.2,10-4.6*p-my,11-3.4*p);camera.lookAt(0,0,.3);root.rotation.y=-.3+p*.7+Math.sin(t*.15)*.05+yaw;
+    for(const u of pulses){u.d+=dt*u.v/u.p.L*1.6;if(u.d>1){u.d=0;u.p=wp[(Math.random()*wp.length)|0];u.o=Math.random()<.5;}u.s.position.copy(along(u.p,u.o?u.d:1-u.d));u.s.material.opacity=Math.sin(u.d*Math.PI);}
+    renderer.render(scene,camera);})();
+}
+
+/* =========================================================
+   JOURNEY: Apple-style studio with one product per chapter
+   ========================================================= */
+const STOPS=[
+ {y:'2014',city:'kol',kind:['Diploma','Education'],title:'Electronics & Telecommunication',org:'Kingston Polytechnic College, Kolkata',logo:'img/kei.png',alt:'Kingston Educational Institute logo',desc:'Where it started: analog and digital electronics, communication systems and the first circuits on a breadboard.',when:'2014 – 2017 · Grade 70.2',short:'Kingston',tint:'#f2b544'},
+ {y:'2017',city:'kol',kind:['B.Tech','Education'],title:'Electronics & Communication',org:"St. Thomas' College of Engineering & Technology, Kolkata",logo:'img/stcet.png',alt:"St. Thomas' College logo",desc:'Microcontrollers, embedded C and the first full boards brought up from schematic to working firmware.',when:'2017 – 2020 · Grade 78.9',short:'STCET',tint:'#4f8df5'},
+ {y:'2020',city:'chd',kind:['M.Tech','Education'],title:'Embedded Systems Engineering',org:'CDAC Mohali (MeitY, Govt. of India)',logo:'img/cdac.png',alt:'C-DAC logo',desc:'Edge-AI plant disease detection with smart spraying, an RFID attendance system, and two published papers.',when:'2020 – 2022 · CDAC Mohali',short:'CDAC',tint:'#43b06a'},
+ {y:'2022',city:'chd',kind:['Electronics Engineer','Work'],title:'Defence LoRa systems',org:'Brahmashira Astra Bharat (TLGS Group), Chandigarh',logo:'img/tlgs.png',alt:'TLGS Group logo',desc:'A 6-channel parallel LoRa gateway cluster on RTOS and firmware for a GPS and LoRa field unit.',when:'Mar 2022 – Jul 2022',short:'TLGS',tint:'#ef6a4c'},
+ {y:'2022',city:'chd',kind:['Embedded Software Developer','Work'],title:'48 V battery management',org:'Adlex System Manufacturing, Chandigarh',logo:'img/adlex.png',alt:'Adlex logo',desc:'A 16-cell 48 V / 50 A BMS with cell balancing, SoC estimation and an LVGL dashboard.',when:'Aug 2022 – Apr 2023',short:'Adlex',tint:'#7b6cf0'},
+ {y:'2023',city:'kol',kind:['Embedded Developer','Work'],title:'5G OCT eye imaging',org:'Artificial Learning Systems (Artelus), Kolkata',logo:'img/artelus.png',alt:'Artelus logo',desc:'Led hardware and firmware for a 5G OCT system with IR eye tracking. Patent granted for the ArMAC multi-axis design.',when:'May 2023 – Jul 2025',short:'Artelus',tint:'#18a7b5'},
+ {y:'Now',city:'kol',kind:['Embedded Software Developer','Work'],title:'Industrial gateways and OTA',org:'M.B. Control & Systems, Kolkata',logo:'img/mb.png',alt:'M.B. Control and Systems logo',desc:'Shipped a FOTA bootloader and secure OTA in March 2026. Now building a two-way Modbus RTU ⇄ TCP converter with gateway support and an STM32WBA BLE gateway.',when:'Aug 2025 – present',short:'MB Control',tint:'#f07a3a'}
+];
+const INDIA=[[74.6,37],[77,35.5],[79.2,33],[79,31.1],[81.1,30],[80.1,28.8],[83.3,27.4],[85.5,26.7],[88.1,26.4],[88.8,27.9],[89.8,26.7],[92,26.8],[94,28.3],[96.6,28.9],[97.3,28.2],[95.2,26.6],[94.2,24],[93,22.4],[91.6,22.9],[92.2,25.1],[89.9,25.3],[89.8,26],[88.4,26.3],[88.7,24.2],[89.1,21.7],[87,21.5],[85.5,19.6],[84.2,18.4],[82.3,16.6],[80.3,15.5],[80.2,13.5],[79.8,10.3],[78.2,8.9],[77.5,8.1],[76.2,10.2],[74.8,12.9],[73.5,16],[72.8,19.3],[72.6,21.4],[70.9,20.7],[69,22.3],[68.2,23.7],[71.1,24.4],[70.1,26.6],[69.5,27],[71.9,28],[73.4,29.9],[74.5,30.9],[75.3,32.3],[74,33.5],[73.8,35]];
+const CITY={kol:{n:'Kolkata',lon:88.36,lat:22.57},chd:{n:'Chandigarh · Mohali',lon:76.75,lat:30.72}};
+function buildMini(){
+  const pj=(lo,la)=>[(lo-67.5)*3.3,(37.5-la)*3.45];
+  const svg=document.getElementById('mini');
+  let d='M'+INDIA.map(([a,b])=>pj(a,b).map(v=>v.toFixed(1)).join(' ')).join('L')+'Z';
+  const [kx,ky]=pj(CITY.kol.lon,CITY.kol.lat),[cx,cy]=pj(CITY.chd.lon,CITY.chd.lat);
+  svg.innerHTML=`<path d="${d}" fill="#e4e0d6" stroke="#b9b3a7" stroke-width=".6"/>
+   <path d="M${kx} ${ky} Q ${(kx+cx)/2} ${Math.min(ky,cy)-22} ${cx} ${cy}" fill="none" stroke="#9b958a" stroke-width=".7" stroke-dasharray="2 2"/>
+   <circle id="mk-kol" cx="${kx}" cy="${ky}" r="2.6" fill="#9b958a"/><circle id="mk-chd" cx="${cx}" cy="${cy}" r="2.6" fill="#9b958a"/>
+   <circle id="mk-ring" cx="${kx}" cy="${ky}" r="6" fill="none" stroke="#0a7c86" stroke-width=".8"/>`;
+}
+function initJourney(){
+  buildMini();
+  const sec=document.getElementById('journey');const rail=document.getElementById('rail');
+  rail.innerHTML=STOPS.map((s,i)=>`<button type="button" data-i="${i}"><b>${s.y}</b><span>${s.short}</span></button>`).join('');
+  const btns=[...rail.children];
+  const goTo=i=>{const top=sec.getBoundingClientRect().top+scrollY;const span=sec.offsetHeight-innerHeight;scrollTo({top:top+span*(i/(STOPS.length-1))+2,behavior:reduce?'auto':'smooth'});};
+  btns.forEach(b=>b.addEventListener('click',()=>goTo(+b.dataset.i)));
+  let cur=-1;const chap=document.getElementById('chap');
+  function show(i){if(i===cur)return;cur=i;const s=STOPS[i];
+    btns.forEach((b,j)=>b.classList.toggle('on',j===i));
+    chap.classList.add('out');
+    setTimeout(()=>{
+      document.getElementById('c-kind').innerHTML=`<b>${s.kind[0]}</b> · ${s.kind[1]}`;
+      const lg=document.getElementById('c-logo');lg.src=s.logo;lg.alt=s.alt;
+      document.getElementById('c-title').textContent=s.title;document.getElementById('c-org').textContent=s.org;
+      document.getElementById('c-desc').textContent=s.desc;document.getElementById('c-when').textContent=s.when;
+      document.getElementById('c-city').textContent=CITY[s.city].n;document.getElementById('ghost').textContent=s.y;document.getElementById('stage').style.setProperty('--tint',s.tint);
+      const mk=document.getElementById('mk-'+s.city),ring=document.getElementById('mk-ring');
+      ring.setAttribute('cx',mk.getAttribute('cx'));ring.setAttribute('cy',mk.getAttribute('cy'));
+      ['kol','chd'].forEach(c=>document.getElementById('mk-'+c).setAttribute('fill',c===s.city?'#0a7c86':'#9b958a'));
+      chap.classList.remove('out');
+    },reduce?0:220);
+  }
+  const prog=()=>{const r=sec.getBoundingClientRect();const span=sec.offsetHeight-innerHeight;return Math.max(0,Math.min(1,-r.top/Math.max(1,span)))*(STOPS.length-1);};
+  show(0);
+  addEventListener('scroll',()=>show(Math.round(prog())),{passive:true});
+  if(hasGL){try{initStudio(prog);}catch(e){console.error(e);}}
+}
+function initStudio(prog){
+  const canvas=document.getElementById('studio');const host=canvas.parentElement;
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+  const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(30,1,.1,100);
+  // studio environment: dark room with soft boxes
+  const env=new THREE.Scene();env.add(new THREE.Mesh(new THREE.BoxGeometry(30,30,30),new THREE.MeshBasicMaterial({color:0x8d8a84,side:THREE.BackSide})));
+  const sb=(w,h,x,y,z,ry,rx,i)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));m.material.color.setRGB(i,i,i);m.position.set(x,y,z);m.rotation.set(rx||0,ry||0,0);env.add(m);};
+  sb(14,4,0,9,0,0,Math.PI/2,3.2);sb(3,10,-12,2,2,Math.PI/2,0,2.2);sb(3,10,12,2,-3,-Math.PI/2,0,1.4);sb(10,3,0,1,-14,0,0,0.9);
+  const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(env,0.03).texture;
+  const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(-4,8,6);scene.add(key);
+  const rim=new THREE.DirectionalLight(0x9fdfe6,0.6);rim.position.set(6,3,-6);scene.add(rim);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x9a958c,0.7));
+  // floor shadow
+  const sc=document.createElement('canvas');sc.width=sc.height=256;const sg=sc.getContext('2d');const gr=sg.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,'rgba(40,32,20,.32)');gr.addColorStop(.5,'rgba(40,32,20,.1)');gr.addColorStop(1,'rgba(40,32,20,0)');sg.fillStyle=gr;sg.fillRect(0,0,256,256);
+  const shadow=new THREE.Mesh(new THREE.PlaneGeometry(5.2,5.2),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),transparent:true,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-1.2;scene.add(shadow);
+  const M={
+    alu:new THREE.MeshPhysicalMaterial({color:0xb7bac0,metalness:1,roughness:.32}),
+    dark:new THREE.MeshPhysicalMaterial({color:0x1b1c1f,metalness:.3,roughness:.42,clearcoat:.8,clearcoatRoughness:.25}),
+    white:new THREE.MeshPhysicalMaterial({color:0xdcdad4,metalness:0,roughness:.35,clearcoat:.6}),
+    grey:new THREE.MeshPhysicalMaterial({color:0x8d9096,metalness:.1,roughness:.5}),
+    pcb:new THREE.MeshPhysicalMaterial({color:0x0f3b2c,roughness:.45,clearcoat:.5}),
+    pcbBlue:new THREE.MeshPhysicalMaterial({color:0x123a66,roughness:.45,clearcoat:.5}),
+    gold:new THREE.MeshPhysicalMaterial({color:0xd8ab5a,metalness:1,roughness:.22}),
+    chrome:new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:1,roughness:.08}),
+    glass:new THREE.MeshPhysicalMaterial({color:0x07080a,metalness:.2,roughness:.02,clearcoat:1}),
+    rubber:new THREE.MeshPhysicalMaterial({color:0x101113,roughness:.85}),
+    green:new THREE.MeshPhysicalMaterial({color:0x1f8a4c,roughness:.55}),
+    leaf:new THREE.MeshPhysicalMaterial({color:0x3f8f3a,roughness:.6,side:THREE.DoubleSide}),
+    cellBlue:new THREE.MeshPhysicalMaterial({color:0x2b5fa8,roughness:.35,clearcoat:.9}),
+    nickel:new THREE.MeshPhysicalMaterial({color:0xcfd2d6,metalness:1,roughness:.4}),
+    ledC:new THREE.MeshBasicMaterial({color:0x8fe3ef}),ledG:new THREE.MeshBasicMaterial({color:0x6cf08f}),ledR:new THREE.MeshBasicMaterial({color:0xff5b4a}),ledA:new THREE.MeshBasicMaterial({color:0xffb24a}),
+    beige:new THREE.MeshPhysicalMaterial({color:0xd9c6a0,roughness:.6}),
+  };
+  function rbox(w,h,d,r,mat){const s=new THREE.Shape();const x=-w/2,y=-h/2;r=Math.min(r,w/2-.001,h/2-.001);
+    s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
+    const bv=Math.min(.04,d/4);const g=new THREE.ExtrudeGeometry(s,{depth:d-2*bv,bevelEnabled:true,bevelThickness:bv,bevelSize:bv,bevelSegments:4,curveSegments:10});g.translate(0,0,-(d-2*bv)/2);return new THREE.Mesh(g,mat);}
+  const box=(w,h,d,mat)=>new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+  const cyl=(r1,r2,h,mat,seg=32)=>new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,seg),mat);
+  const at=(o,x,y,z,rx=0,ry=0,rz=0)=>{o.position.set(x,y,z);o.rotation.set(rx,ry,rz);return o;};
+  const models=[];
+  // 0 breadboard
+  {const g=new THREE.Group();const b=rbox(4.2,1.5,.35,.08,M.white);b.rotation.x=-Math.PI/2;g.add(b);
+    const holes=new THREE.InstancedMesh(new THREE.BoxGeometry(.05,.02,.05),M.rubber,30*8);let k=0;const m=new THREE.Matrix4();
+    for(let i=0;i<30;i++)for(let j=0;j<8;j++){m.makeTranslation(-1.9+i*.131,.18,-.55+j*.157+(j>3?.06:0));holes.setMatrixAt(k++,m);}g.add(holes);
+    for(let i=0;i<3;i++){const r=cyl(.07,.07,.38,M.beige,16);at(r,-1.2+i*.7,.42,-.2,0,0,Math.PI/2);g.add(r);
+      [[-.2],[.2]].forEach(([dx])=>{const leg=cyl(.012,.012,.3,M.nickel,6);at(leg,-1.2+i*.7+dx*1.3,.3,-.2);g.add(leg);});
+      ['#7a3b1f','#111','#c43','#d4a64f'].forEach((c,j)=>{const band=cyl(.075,.075,.025,new THREE.MeshPhysicalMaterial({color:c,roughness:.5}),16);at(band,-1.32+i*.7+j*.07,.42,-.2,0,0,Math.PI/2);g.add(band);});}
+    const led=new THREE.Mesh(new THREE.SphereGeometry(.14,24,16,0,Math.PI*2,0,Math.PI/2),M.ledR);at(led,1.2,.62,.25);g.add(led);g.add(at(cyl(.14,.14,.25,M.ledR,24),1.2,.5,.25));
+    [[1.15],[1.25]].forEach(([x])=>g.add(at(cyl(.012,.012,.32,M.nickel,6),x,.27,.25)));
+    const wire=(pts,c)=>g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p))),40,.03,8),new THREE.MeshPhysicalMaterial({color:c,roughness:.4,clearcoat:.6})));
+    wire([[-1.8,.2,.5],[-1.4,.7,.5],[-.6,.7,.45],[-.2,.2,.4]],0xe0452f);wire([[.1,.2,.5],[.5,.55,.55],[.9,.55,.5],[1.3,.2,.45]],0x2f6fe0);wire([[-1.6,.2,-.55],[-.4,.9,-.6],[.8,.2,-.55]],0xf2c230);
+    g.position.y=-.8;models.push(g);}
+  // 1 dev board
+  {const g=new THREE.Group();const b=rbox(3.6,2.3,.09,.12,M.pcbBlue);b.rotation.x=-Math.PI/2;g.add(b);
+    g.add(at(box(.9,.14,.9,M.dark),0,.12,0));const legs=new THREE.InstancedMesh(new THREE.BoxGeometry(.04,.03,.12),M.nickel,40);let k=0;const m=new THREE.Matrix4();
+    for(let s=0;s<4;s++)for(let i=0;i<10;i++){const o=-.4+i*.089;const p=s===0?[o,.07,.52]:s===1?[o,.07,-.52]:s===2?[.52,.07,o]:[-.52,.07,o];const r=s>1?Math.PI/2:0;m.compose(new THREE.Vector3(...p),new THREE.Quaternion().setFromEuler(new THREE.Euler(0,r,0)),new THREE.Vector3(1,1,1));legs.setMatrixAt(k++,m);}g.add(legs);
+    for(const z of [-1.0,1.0]){g.add(at(box(3.1,.22,.22,M.rubber),0,.16,z));const pins=new THREE.InstancedMesh(new THREE.BoxGeometry(.05,.5,.05),M.gold,20);for(let i=0;i<20;i++){m.makeTranslation(-1.45+i*.153,.3,z);pins.setMatrixAt(i,m);}g.add(pins);}
+    g.add(at(rbox(.55,.35,.42,.04,M.alu),-1.55,.22,0,0,Math.PI/2,0));g.add(at(rbox(.35,.14,.1,.05,M.chrome),.9,.1,.3,-Math.PI/2));
+    g.add(at(box(.08,.05,.05,M.ledG),1.2,.08,-.55));g.add(at(box(.08,.05,.05,M.ledA),1.35,.08,-.55));
+    g.position.y=-.9;models.push(g);}
+  // 2 edge AI module + leaf
+  {const g=new THREE.Group();const b=rbox(3,2,.09,.1,M.pcb);b.rotation.x=-Math.PI/2;g.add(b);
+    g.add(at(box(2.2,.18,1.5,M.dark),0,.14,0));const fins=new THREE.InstancedMesh(new THREE.BoxGeometry(.05,.5,1.5),M.alu,22);const m=new THREE.Matrix4();for(let i=0;i<22;i++){m.makeTranslation(-1.05+i*.1,.48,0);fins.setMatrixAt(i,m);}g.add(fins);
+    g.add(at(box(.35,.7,.35,M.dark),1.9,.4,-.4));g.add(at(cyl(.2,.2,.28,M.dark),1.9,.62,-.18,Math.PI/2));g.add(at(cyl(.14,.14,.02,M.glass),1.9,.62,-.03,Math.PI/2));
+    const ls=new THREE.Shape();ls.moveTo(0,0);ls.quadraticCurveTo(.7,.5,0,1.6);ls.quadraticCurveTo(-.7,.5,0,0);const leaf=new THREE.Mesh(new THREE.ShapeGeometry(ls,24),M.leaf);at(leaf,2.6,.05,.5,-Math.PI/2+.25,0,.6);g.add(leaf);
+    const spots=new THREE.MeshBasicMaterial({color:0x6b4a1e});for(const [x,z] of [[2.55,.2],[2.72,-.05],[2.45,-.25]])g.add(at(new THREE.Mesh(new THREE.CircleGeometry(.06,16),spots),x,.12,z,-Math.PI/2+.25));
+    g.position.set(-.4,-.9,0);models.push(g);}
+  // 3 LoRa gateway with 6 antennas
+  {const g=new THREE.Group();g.add(at(rbox(3.4,1.1,1.6,.18,M.dark),0,0,0));
+    g.add(at(rbox(3.0,.7,.02,.06,M.glass),0,0,.81));for(let i=0;i<6;i++){g.add(at(box(.06,.06,.02,i%2?M.ledC:M.ledG),-1.2+i*.48,-.15,.83));}
+    for(let i=0;i<6;i++){const x=-1.4+i*.56;g.add(at(cyl(.07,.07,.18,M.gold,16),x,.64,0));const a=cyl(.045,.07,1.9,M.rubber,16);at(a,x,1.6,0,0,0,(i-2.5)*.05);g.add(a);}
+    g.add(at(box(3.6,.08,.3,M.alu),0,-.58,-.6));g.position.y=-.4;models.push(g);}
+  // 4 battery pack 4x4
+  {const g=new THREE.Group();const m=new THREE.Matrix4();const cells=new THREE.InstancedMesh(new THREE.CylinderGeometry(.3,.3,1.3,36),M.cellBlue,16);const caps=new THREE.InstancedMesh(new THREE.CylinderGeometry(.22,.22,.03,24),M.nickel,16);let k=0;
+    for(let i=0;i<4;i++)for(let j=0;j<4;j++){const x=-.96+i*.64,z=-.96+j*.64;m.makeTranslation(x,0,z);cells.setMatrixAt(k,m);m.makeTranslation(x,.66,z);caps.setMatrixAt(k,m);k++;}g.add(cells,caps);
+    for(let j=0;j<4;j++)g.add(at(box(2.5,.02,.18,M.nickel),0,.68,-.96+j*.64));
+    const bms=rbox(2.6,1.2,.06,.06,M.pcb);at(bms,0,.05,1.38);g.add(bms);g.add(at(box(.7,.12,.5,M.dark),-.6,.3,1.44,Math.PI/2));
+    g.add(at(rbox(.9,.6,.05,.04,M.glass),.6,.1,1.43));g.add(at(box(.7,.04,.01,M.ledC),.6,.2,1.46));g.add(at(box(.5,.04,.01,M.ledG),.5,.05,1.46));
+    g.position.y=-.5;models.push(g);}
+  // 5 OCT device
+  {const g=new THREE.Group();g.add(at(rbox(2.6,.35,1.8,.15,M.white),0,-1.0,0,Math.PI/2));
+    g.add(at(cyl(.22,.26,1.4,M.white),0,-.2,-.3));g.add(at(rbox(1.5,.9,1.1,.25,M.white),0,.7,-.3));
+    g.add(at(cyl(.32,.36,1.0,M.white),0,.7,.6,Math.PI/2));g.add(at(cyl(.3,.3,.04,M.glass),0,.7,1.11,Math.PI/2));g.add(at(new THREE.Mesh(new THREE.TorusGeometry(.3,.025,12,48),M.chrome),0,.7,1.12));
+    const chin=new THREE.Mesh(new THREE.TorusGeometry(.45,.06,12,40,Math.PI),M.grey);at(chin,0,-.1,1.4,0,0,Math.PI);g.add(chin);g.add(at(cyl(.04,.04,.9,M.alu),-.45,-.55,1.4));g.add(at(cyl(.04,.04,.9,M.alu),.45,-.55,1.4));
+    g.add(at(cyl(.05,.05,.4,M.dark),-.9,-.65,.5));g.add(at(new THREE.Mesh(new THREE.SphereGeometry(.13,24,16),M.dark),-.9,-.42,.5));
+    g.add(at(box(.3,.04,.01,M.ledC),.4,1.05,.26));models.push(g);}
+  // 6 DIN-rail Modbus gateway
+  {const g=new THREE.Group();g.add(at(box(4.6,.5,.12,M.alu),0,-.1,-.75));
+    g.add(at(rbox(2.4,2.2,1.4,.12,M.white),0,0,0));g.add(at(rbox(2.0,1.3,.04,.06,M.grey),0,.05,.71));
+    g.add(at(box(.5,.42,.04,M.chrome),-.5,-.15,.73));g.add(at(box(.36,.26,.06,M.rubber),-.5,-.18,.74));
+    for(const y of [.95,-.95]){g.add(at(box(1.9,.28,.5,M.green),0,y,.35));for(let i=0;i<6;i++)g.add(at(cyl(.07,.07,.04,M.nickel,16),-.78+i*.31,y+.15,.35));}
+    const leds=[M.ledG,M.ledC,M.ledA,M.ledG];leds.forEach((l,i)=>g.add(at(box(.08,.08,.02,l),.35+i*.18,.4,.73)));
+    const lbl=document.createElement('canvas');lbl.width=256;lbl.height=64;const lg=lbl.getContext('2d');lg.fillStyle='#2a2b2f';lg.font='600 30px JetBrains Mono, monospace';lg.fillText('RTU ⇄ TCP',20,42);
+    g.add(at(new THREE.Mesh(new THREE.PlaneGeometry(.9,.22),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(lbl),transparent:true})),.55,.15,.735));
+    models.push(g);}
+  const stageG=new THREE.Group();scene.add(stageG);models.forEach(m=>{m.visible=false;stageG.add(m);});
+  let W=1,H=1;function resize(){W=host.clientWidth;H=host.clientHeight;renderer.setSize(W,H,false);camera.aspect=W/H;camera.updateProjectionMatrix();}resize();addEventListener('resize',resize);
+  let mx=0,my=0;host.addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
+  const vis=onVisible(host);const clock=new THREE.Clock();let t=0;
+  (function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta(),.05);if(!vis())return;if(!reduce)t+=dt;
+    const f=prog();const narrow=W<860;
+    stageG.position.set(narrow?0:1.7,narrow?1.0:-.1,0);shadow.position.x=stageG.position.x;
+    camera.position.set(mx*1.2,2.4+my*.6+(narrow?1:0),narrow?13:10.5);camera.lookAt(narrow?0:.8,narrow?.6:-.2,0);
+    models.forEach((m,i)=>{const d=f-i;const w=Math.max(0,1-Math.abs(d)*1.25);m.visible=w>0.01;if(!m.visible)return;
+      const e=w*w*(3-2*w);m.scale.setScalar(.55+.45*e);m.position.y=(m.userData.y0??(m.userData.y0=m.position.y))-(1-e)*1.2*Math.sign(d||1);
+      m.rotation.y=-.6+d*1.4+t*.18+mx*.5;m.rotation.x=.08+my*.1;});
+    renderer.render(scene,camera);})();
+}
+
+/* =========================================================
+   LAB: one point-cloud that morphs between instruments
+   ========================================================= */
+const GEAR=[
+ {n:'Oscilloscope',c:'DSO · MSO · protocol decode',u:'Scope'},
+ {n:'Waveform generator',c:'Arbitrary waveforms · sweep',u:'Signal'},
+ {n:'Logic analyser',c:'SPI · I²C · UART · CAN decode',u:'Debug'},
+ {n:'Bench PSU + DC load',c:'Power profiling · battery tests',u:'Power'},
+ {n:'BGA rework station',c:'Hot air · BGA reballing',u:'Rework'},
+ {n:'Reflow oven',c:'Prototype assembly runs',u:'Assembly'},
+ {n:'3D printer',c:'Enclosures · fixtures · jigs',u:'Fabrication'}
+];
+function sampleModel(prims,N){
+  // prims: {box:[w,h,d],at:[x,y,z],b:brightness,screen:fn?} ; area-weighted sampling over box faces
+  const faces=[];prims.forEach(p=>{const [w,h,d]=p.box;const [x,y,z]=p.at;
+    const F=[[w,h,[0,0,d/2],'xy',1],[w,h,[0,0,-d/2],'xy',.35],[d,h,[w/2,0,0],'zy',.55],[d,h,[-w/2,0,0],'zy',.55],[w,d,[0,h/2,0],'xz',.75],[w,d,[0,-h/2,0],'xz',.2]];
+    F.forEach(([a,b,o,pl,br],fi)=>faces.push({a,b,o:[o[0]+x,o[1]+y,o[2]+z],pl,br:br*(p.b??1),area:a*b,front:fi===0,p}));});
+  const tot=faces.reduce((s,f)=>s+f.area,0);const pos=new Float32Array(N*3),lum=new Float32Array(N);
+  for(let i=0;i<N;i++){let r=Math.random()*tot,f=faces[0];for(const ff of faces){r-=ff.area;if(r<=0){f=ff;break;}}
+    let u=Math.random()-.5,v=Math.random()-.5;let L=f.br*(.55+Math.random()*.45);
+    // edges brighter
+    const edge=Math.max(Math.abs(u),Math.abs(v));if(edge>.47)L*=1.8;
+    if(f.front&&f.p.screen){const s=f.p.screen(u+.5,v+.5);if(s!==null){if(s.u!==undefined){u=s.u-.5;v=s.v-.5;}L=s.L;}}
+    let X,Y,Z;if(f.pl==='xy'){X=u*f.a;Y=v*f.b;Z=0;}else if(f.pl==='zy'){X=0;Y=v*f.b;Z=u*f.a;}else{X=u*f.a;Y=0;Z=v*f.b;}
+    pos[i*3]=X+f.o[0];pos[i*3+1]=Y+f.o[1];pos[i*3+2]=Z+f.o[2];lum[i]=Math.min(1.6,L);}
+  return{pos,lum};
+}
+function wave(fn,area,amp){ // returns screen sampler: some points snap onto a curve
+  return (u,v)=>{if(u<area[0]||u>area[2]||v<area[1]||v>area[3])return{L:.12};
+    if(Math.random()<.55){const uu=area[0]+Math.random()*(area[2]-area[0]);const vv=(area[1]+area[3])/2+fn((uu-area[0])/(area[2]-area[0]))*amp;return{u:uu,v:vv,L:1.5};}
+    return{L:.07};};
+}
+function gearModels(){
+  const scr=(w,h,x,y,z,fn,amp=.32)=>({box:[w,h,.04],at:[x,y,z],b:.3,screen:wave(fn,[.04,.08,.96,.92],amp)});
+  return [
+    [{box:[3.4,2.1,1.6],at:[0,0,0],b:.6},scr(2.1,1.5,-.45,.1,.82,x=>Math.sin(x*Math.PI*8)*.9),{box:[.9,1.5,.06],at:[1.15,.1,.83],b:.9}],
+    [{box:[3.4,1.3,1.6],at:[0,0,0],b:.6},scr(1.4,.8,-.8,.1,.82,x=>((x*6)%1)<.5?.8:-.8,.3),{box:[1.4,.8,.06],at:[.85,.1,.83],b:.9}],
+    [{box:[2.2,.35,1.3],at:[0,0,0],b:.7},{box:[2.0,.06,.12],at:[0,.2,.7],b:1.2},scr(1.8,.04,0,.24,.66,x=>0,0)],
+    [{box:[1.6,1.5,2],at:[-.95,0,0],b:.6},{box:[1.6,1.5,2],at:[.95,0,0],b:.6},scr(1.1,.45,-.95,.3,1.02,x=>.0,0),scr(1.1,.45,.95,.3,1.02,x=>.0,0)],
+    [{box:[2.4,.9,1.8],at:[0,-.5,0],b:.6},{box:[.18,1.8,.18],at:[.8,.8,-.4],b:.8},{box:[1.2,.14,.14],at:[.25,1.6,-.4],b:.8},{box:[.3,.6,.3],at:[-.3,1.25,-.4],b:1}],
+    [{box:[3.2,1.4,2],at:[0,0,0],b:.55},{box:[2.4,.8,.06],at:[-.2,0,1.02],b:1.1},{box:[.4,.8,.06],at:[1.3,0,1.02],b:.9}],
+    [{box:[2.6,.25,2.6],at:[0,-1.1,0],b:.7},{box:[.14,2.4,.14],at:[-1.2,.1,-1.2],b:.8},{box:[.14,2.4,.14],at:[1.2,.1,-1.2],b:.8},{box:[2.5,.14,.14],at:[0,1.25,-1.2],b:.8},{box:[.5,.5,.4],at:[0,.9,-.9],b:1.1},{box:[1.2,.4,1.2],at:[0,-.8,0],b:1.2}]
+  ];
+}
+function initBench(){
+  let setSel=()=>{};
+  const pick=i=>{document.getElementById('gear-name').textContent=GEAR[i].n;document.getElementById('gear-cap').textContent=GEAR[i].c;setSel(i);};
+  if(!hasGL)return pick;
+
+  const canvas=document.getElementById('bench3d');const host=canvas.parentElement;
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:false,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(32,1,.1,100);camera.position.set(0,1.6,9.5);camera.lookAt(0,0,0);
+  const N=26000;const sets=gearModels().map(p=>sampleModel(p,N));
+  const geo=new THREE.BufferGeometry();const a=new Float32Array(N*3),b=new Float32Array(N*3),la=new Float32Array(N),lb=new Float32Array(N),rr=new Float32Array(N);
+  a.set(sets[0].pos);b.set(sets[0].pos);la.set(sets[0].lum);lb.set(sets[0].lum);for(let i=0;i<N;i++)rr[i]=Math.random();
+  geo.setAttribute('position',new THREE.BufferAttribute(a,3));geo.setAttribute('aTo',new THREE.BufferAttribute(b,3));geo.setAttribute('aL0',new THREE.BufferAttribute(la,1));geo.setAttribute('aL1',new THREE.BufferAttribute(lb,1));geo.setAttribute('aR',new THREE.BufferAttribute(rr,1));
+  const uni={uMix:{value:1},uTime:{value:0},uPR:{value:renderer.getPixelRatio()}};
+  const mat=new THREE.ShaderMaterial({uniforms:uni,transparent:true,depthWrite:false,blending:THREE.NormalBlending,
+    vertexShader:`uniform float uMix,uTime,uPR;attribute vec3 aTo;attribute float aL0,aL1,aR;varying float vB;
+      void main(){float t=clamp(uMix*1.5-aR*.5,0.,1.);t=t*t*(3.-2.*t);vec3 p=mix(position,aTo,t);
+        float burst=sin(t*3.14159);p+=normalize(p+vec3(.001))*burst*.6*aR;
+        vB=mix(aL0,aL1,t);vec4 mv=modelViewMatrix*vec4(p,1.);gl_PointSize=(1.2+aR*1.2)*uPR*(9./-mv.z);gl_Position=projectionMatrix*mv;}`,
+    fragmentShader:`varying float vB;void main(){vec2 c=gl_PointCoord-.5;if(length(c)>.5)discard;
+      vec3 col=mix(vec3(.08,.08,.09),vec3(.04,.49,.53),smoothstep(1.2,1.5,vB));gl_FragColor=vec4(col,smoothstep(.5,.1,length(c))*clamp(.12+vB*.6,0.,.95));}`});
+  const pts=new THREE.Points(geo,mat);scene.add(pts);
+  let from=0;
+  setSel=i=>{if(i===from&&uni.uMix.value>=1)return;
+    // bake current blended state into "from"
+    const pa=geo.attributes.position.array,ta=geo.attributes.aTo.array,l0=geo.attributes.aL0.array,l1=geo.attributes.aL1.array;
+    if(uni.uMix.value<1){const m=uni.uMix.value;for(let k=0;k<N;k++){let t=Math.min(1,Math.max(0,m*1.5-rr[k]*.5));t=t*t*(3-2*t);for(let j=0;j<3;j++)pa[k*3+j]+= (ta[k*3+j]-pa[k*3+j])*t;l0[k]+=(l1[k]-l0[k])*t;}}
+    else{pa.set(ta);l0.set(l1);}
+    ta.set(sets[i].pos);l1.set(sets[i].lum);
+    ['position','aTo','aL0','aL1'].forEach(n=>geo.attributes[n].needsUpdate=true);uni.uMix.value=reduce?1:0;from=i;};
+  let W=1,H=1;function resize(){W=host.clientWidth;H=host.clientHeight;renderer.setSize(W,H,false);camera.aspect=W/H;camera.updateProjectionMatrix();}resize();addEventListener('resize',resize);
+  let mx=0;host.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;});
+  const vis=onVisible(host);const clock=new THREE.Clock();let t=0;
+  (function frame(){requestAnimationFrame(frame);const dt=Math.min(clock.getDelta(),.05);if(!vis())return;if(!reduce)t+=dt;uni.uTime.value=t;
+    if(uni.uMix.value<1)uni.uMix.value=Math.min(1,uni.uMix.value+dt*.75);
+    pts.rotation.y=-.55+Math.sin(t*.35)*.35+mx*.8;pts.rotation.x=.12;
+    renderer.render(scene,camera);})();
+  return pick;
+}
+
+const STUDIES=[
+ {t:'Radio link characterisation',u:'RF',d:'Range, RSSI and SNR maps, packet error rates and interference checks for LoRa and BLE links, with the raw captures handed over.',del:'Link budget report, CSV captures, recommended radio settings',g:[0,1,2]},
+ {t:'Power and battery profiling',u:'Energy',d:'Sleep and active current budgets, charge curves, USB-PD negotiation and battery-life estimates measured on your real hardware.',del:'Current profiles per mode, battery-life model, fixes ranked by gain',g:[3,0]},
+ {t:'Protocol and bus forensics',u:'Debug',d:'Capture and decode SPI, I²C, UART, CAN, RS-485 and Modbus traffic to find the frame, timing or byte that breaks a system.',del:'Annotated traces, root cause, a regression test',g:[2,0]},
+ {t:'Signal and DSP validation',u:'DSP',d:'Inject known signals, sweep filters and measure latency end to end for audio and vision pipelines on STM32N6-class parts.',del:'Frequency response, latency per block, test vectors',g:[1,0]},
+ {t:'Bring-up and failure analysis',u:'Hardware',d:'First power-on of new boards, BGA rework, reflow of prototype batches and a written analysis when a board fails in the field.',del:'Bring-up checklist, rework log, failure report',g:[4,5,0]},
+ {t:'Prototype enclosures and fixtures',u:'Fabrication',d:'Printed enclosures, test jigs and fixtures so a prototype can go to a pilot site or a production line test.',del:'Printed parts, CAD files, test fixture',g:[6]}
+];
+function initLab(){
+  const box=document.getElementById('studies'),chips=document.getElementById('gear');
+  box.innerHTML=STUDIES.map((s,i)=>`<div class="study" data-i="${i}"><button type="button" role="tab" aria-selected="false"><span class="k">${String(i+1).padStart(2,'0')}</span><span class="t">${s.t}</span><span class="u">${s.u}</span></button><div class="more"><div><p>${s.d}</p><dl><dt>You get</dt><dd>${s.del}</dd><dt>Bench</dt><dd>${s.g.map(k=>GEAR[k].n).join(', ')}</dd></dl><a href="#contact">Discuss a study ↗</a></div></div></div>`).join('');
+  chips.innerHTML=GEAR.map((g,i)=>`<button type="button" data-i="${i}">${g.n}</button>`).join('');
+  const st=[...box.children],cb=[...chips.children];let cur=-1,gi=0,auto=true;const bench=initBench();
+  const pickGear=i=>{cb.forEach((b,j)=>b.classList.toggle('on',j===i));bench(i);};
+  const open=i=>{cur=i;gi=0;st.forEach((e,j)=>{e.classList.toggle('on',j===i);e.firstElementChild.setAttribute('aria-selected',j===i);});
+    cb.forEach((b,j)=>b.classList.toggle('use',STUDIES[i].g.includes(j)));pickGear(STUDIES[i].g[0]);};
+  st.forEach(e=>e.firstElementChild.addEventListener('click',()=>{auto=false;open(+e.dataset.i);}));
+  cb.forEach(b=>b.addEventListener('click',()=>{auto=false;pickGear(+b.dataset.i);}));
+  open(0);
+  const labVis=onVisible(box);let hov=false;box.parentElement.addEventListener("pointerenter",()=>hov=true);box.parentElement.addEventListener("pointerleave",()=>hov=false);
+  if(!reduce)setInterval(()=>{if(!auto||hov||!labVis()||innerWidth<=860)return;const g=STUDIES[cur].g;gi++;if(gi<g.length)pickGear(g[gi]);else open((cur+1)%STUDIES.length);},4200);
+}
+/* =========================================================
+   FLAGSHIP VISUALS: animated technical drawings behind the four lead projects
+   ========================================================= */
+function initViz(){
+  const C={ink:'#151515',mute:'#74716a',line:'#cfc9bd',acc:'#0a7c86',blu:'#2f6fe0',vio:'#7b4fd8',card:'#fbfaf7',top:'#ffffff',side:'#e4e0d7',amb:'#c9861a',red:'#c2412d',grn:'#2f8a4c'};
+  const mono=(g,sz,w)=>g.font=`${w||500} ${sz}px "JetBrains Mono", ui-monospace, monospace`;
+  function box(g,x,y,w,h,t,sub,o){o=o||{};const d=o.d??10;
+    g.lineWidth=1;g.strokeStyle=C.ink;
+    g.fillStyle=C.top;g.beginPath();g.moveTo(x,y);g.lineTo(x+d,y-d*.7);g.lineTo(x+w+d,y-d*.7);g.lineTo(x+w,y);g.closePath();g.fill();g.stroke();
+    g.fillStyle=C.side;g.beginPath();g.moveTo(x+w,y);g.lineTo(x+w+d,y-d*.7);g.lineTo(x+w+d,y+h-d*.7);g.lineTo(x+w,y+h);g.closePath();g.fill();g.stroke();
+    g.fillStyle=o.fill||C.card;g.fillRect(x,y,w,h);g.strokeRect(x+.5,y+.5,w,h);
+    if(o.hi){g.strokeStyle=C.acc;g.lineWidth=2;g.strokeRect(x-3,y-3,w+6,h+6);g.lineWidth=1;g.strokeStyle=C.ink;}
+    g.textAlign='left';
+    if(t){mono(g,11,600);g.fillStyle=C.ink;g.fillText(t,x+8,y+17);}
+    if(sub){mono(g,9);g.fillStyle=C.mute;g.fillText(sub,x+8,y+31);}
+  }
+  function wire(g,pts,dash){g.strokeStyle=C.line;g.lineWidth=1.4;g.setLineDash(dash||[]);g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();g.setLineDash([]);}
+  function along(pts,f){let L=0;const seg=[];for(let i=1;i<pts.length;i++){const l=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(l);L+=l;}
+    let d=f*L;for(let i=0;i<seg.length;i++){if(d<=seg[i]){const k=d/seg[i];return[pts[i][0]+(pts[i+1][0]-pts[i][0])*k,pts[i][1]+(pts[i+1][1]-pts[i][1])*k];}d-=seg[i];}return pts[pts.length-1];}
+  function pkt(g,x,y,t,col){mono(g,8.5,600);const w=t?g.measureText(t).width+10:8;g.fillStyle=col||C.acc;g.beginPath();g.roundRect?g.roundRect(x-w/2,y-7,w,14,3):g.rect(x-w/2,y-7,w,14);g.fill();if(t){g.fillStyle='#fff';g.textAlign='center';g.fillText(t,x,y+3);g.textAlign='left';}}
+  function led(g,x,y,on,col){g.fillStyle=on?(col||C.grn):'#d9d4ca';g.beginPath();g.arc(x,y,3,0,7);g.fill();}
+  function cap(g,VW,VH,t){mono(g,9.5,500);g.fillStyle=C.mute;g.textAlign='right';g.fillText(t,VW-12,VH-10);g.textAlign='left';}
+  function grid(g,VW,VH){g.strokeStyle='rgba(21,21,21,.045)';g.lineWidth=1;for(let x=0;x<VW;x+=24){g.beginPath();g.moveTo(x,0);g.lineTo(x,VH);g.stroke();}for(let y=0;y<VH;y+=24){g.beginPath();g.moveTo(0,y);g.lineTo(VW,y);g.stroke();}}
+
+  const S={
+  modbus(g,VW,VH,t){
+    const dev=[['RS-232','Energy meter'],['RS-485','Flow transmitter'],['SDI-12','Weather probe']];
+    const cx=VW*.42,cy=VH*.5,cw=Math.min(190,VW*.24),ch=96;
+    const tg=[['SCADA','TCP :502'],['PLC / HMI','TCP :502']];
+    dev.forEach((d,i)=>{const y=VH*(.2+i*.26)-18,x=VW*.04;const w=Math.min(130,VW*.18);
+      const pts=[[x+w,y+18],[x+w+(cx-x-w)*.5,y+18],[x+w+(cx-x-w)*.5,cy-20+i*20],[cx,cy-20+i*20]];wire(g,pts);
+      {const f=(t*.22+i*.31)%1;let p=along(pts,f);pkt(g,p[0],p[1],'RSP',C.amb);p=along(pts,1-((t*.22+i*.31+.5)%1));pkt(g,p[0],p[1],'REQ',C.acc);}
+      box(g,x,y,w,36,d[0],d[1],{d:6});});
+    tg.forEach((d,i)=>{const y=VH*(.3+i*.36)-18,w=Math.min(130,VW*.18),x=VW*.95-w;
+      const pts=[[cx+cw,cy-12+i*24],[cx+cw+(x-cx-cw)*.5,cy-12+i*24],[cx+cw+(x-cx-cw)*.5,y+18],[x,y+18]];wire(g,pts);
+      {const f=(t*.22+i*.4+.15)%1;let p=along(pts,f);pkt(g,p[0],p[1],'RSP',C.amb);p=along(pts,1-((t*.22+i*.4+.65)%1));pkt(g,p[0],p[1],'REQ',C.acc);}
+      box(g,x,y,w,36,d[0],d[1],{d:6});});
+    box(g,cx,cy-ch/2,cw,ch,'RTU ⇄ TCP','two-way · gateway mode',{d:14,hi:true});
+    for(let i=0;i<4;i++)led(g,cx+14+i*12,cy+ch/2-14,Math.sin(t*6+i*1.7)>0,i===3?C.acc:C.grn);
+    mono(g,9);g.fillStyle=C.mute;g.fillText('web config · SNTP',cx+66,cy+ch/2-10);
+    mono(g,9.5,600);g.fillStyle=C.acc;g.textAlign='center';g.fillText('TCP → RTU  REQUEST   ·   RTU → TCP  RESPONSE',cx+cw/2,cy-ch/2-22);g.textAlign='left';
+    cap(g,VW,VH,'FIG. 01 · RTU ⇄ TCP, BOTH WAYS');
+  },
+  ble(g,VW,VH,t){
+    const by=VH*.8,bx0=VW*.04,bx1=VW*.5;
+    g.strokeStyle=C.ink;g.lineWidth=2;g.beginPath();g.moveTo(bx0,by);g.lineTo(bx1,by);g.stroke();g.lineWidth=1;
+    mono(g,9);g.fillStyle=C.mute;g.fillText('RS-485 · MODBUS RTU',bx0,by+16);
+    const sen=[['WIND','WindSonic'],['ENERGY','PM130'],['MET','MBMET 901']];
+    sen.forEach((s,i)=>{const x=bx0+VW*.02+i*(bx1-bx0)/3.2,w=Math.min(96,VW*.12);const y=VH*.42;
+      g.strokeStyle=C.line;g.beginPath();g.moveTo(x+w/2,y+34);g.lineTo(x+w/2,by);g.stroke();
+      const f=(t*.35+i*.33)%1;const pts=[[x+w/2,y+34],[x+w/2,by],[bx1+VW*.06,by],[bx1+VW*.06,VH*.62]];const p=along(pts,f);pkt(g,p[0],p[1],'',C.amb);
+      box(g,x,y,w,34,s[0],s[1],{d:6});});
+    const gx=VW*.5,gy=VH*.24,gw=Math.min(150,VW*.18),gh=84;
+    g.strokeStyle=C.line;g.beginPath();g.moveTo(bx1,by);g.lineTo(gx+VW*.06,by);g.lineTo(gx+VW*.06,gy+gh);g.stroke();
+    box(g,gx,gy,gw,gh,'STM32WBA','ThreadX · BLE 5',{d:12,hi:true});
+    // battery + PD
+    const lvl=.35+.6*((Math.sin(t*.5)+1)/2);g.strokeStyle=C.ink;g.strokeRect(gx+8,gy+44,52,16);g.fillStyle=C.ink;g.fillRect(gx+60,gy+49,3,6);g.fillStyle=C.grn;g.fillRect(gx+10,gy+46,48*lvl,12);
+    mono(g,8.5);g.fillStyle=C.mute;g.fillText(`BQ25703A ${Math.round(lvl*100)}%`,gx+68,gy+56);
+    g.fillStyle=C.ink;g.fillRect(gx+gw*.5-10,gy-24,20,10);mono(g,8.5,600);g.fillStyle=C.acc;g.fillText('USB-PD 20 V · CYPD3177',gx+gw*.5+16,gy-16);
+    // radio arcs
+    const ox=gx+gw+14,oy=gy+gh*.45;g.strokeStyle=C.acc;for(let k=0;k<4;k++){const r=((t*40+k*30)%120)+8;g.globalAlpha=Math.max(0,1-r/128);g.beginPath();g.arc(ox,oy,r,-.5,.5);g.stroke();}g.globalAlpha=1;
+    // phone
+    const pw=Math.min(110,VW*.14),ph=Math.min(VH*.82,180),px=VW*.95-pw,py=(VH-ph)/2;
+    g.fillStyle=C.ink;g.beginPath();g.roundRect?g.roundRect(px,py,pw,ph,14):g.rect(px,py,pw,ph);g.fill();
+    g.fillStyle='#fdfcf9';g.beginPath();g.roundRect?g.roundRect(px+5,py+12,pw-10,ph-24,8):g.rect(px+5,py+12,pw-10,ph-24);g.fill();
+    const rows=[['WIND',(4.1+Math.sin(t*1.3)*.4).toFixed(1)+' m/s'],['POWER',(12.4+Math.sin(t*.7)*.6).toFixed(1)+' kW'],['TEMP',(27.0+Math.sin(t*.3)*.3).toFixed(1)+' °C'],['BATT',Math.round(lvl*100)+' %']];
+    rows.forEach((r,i)=>{const y=py+30+i*((ph-46)/4);mono(g,7.5);g.fillStyle=C.mute;g.fillText(r[0],px+12,y);mono(g,11,600);g.fillStyle=i===3?C.grn:C.ink;g.fillText(r[1],px+12,y+14);});
+    cap(g,VW,VH,'FIG. 02 · SENSORS → BLE → APP');
+  },
+  fota(g,VW,VH,t){
+    const T=9,cyc=Math.floor(t/T),ph=(t%T)/T,fail=cyc%3===2;
+    const sx=VW*.04,sy=VH*.3,sw=Math.min(140,VW*.18);
+    box(g,sx,sy,sw,48,'RELEASE v2.'+(5+cyc%4),'AES-256 · signed',{d:8});
+    const mx=VW*.34,my=VH*.26,mw=Math.min(120,VW*.15);
+    const pts=[[sx+sw,sy+24],[mx,sy+24]];wire(g,pts,[4,4]);
+    if(ph<.55)for(let k=0;k<3;k++){const p=along(pts,(t*.9+k/3)%1);pkt(g,p[0],p[1],'',C.amb);}
+    box(g,mx,my,mw,60,'BOOTLOADER','dual-bank · rollback',{d:10,hi:ph>=.55&&ph<.75});
+    // banks
+    const fx=VW*.56,fw=VW*.39,bh=30;const stage=ph<.55?0:ph<.65?1:ph<.75?2:3;
+    const fill=Math.min(1,ph/.55);const bActive=!fail&&stage>=3;
+    [['BANK A','v2.'+(4+cyc%4)+(bActive?'':' · ACTIVE')],['BANK B',bActive?'v2.'+(5+cyc%4)+' · ACTIVE':(stage===0?'receiving…':fail&&stage>=2?'rejected':'staged')]].forEach((b,i)=>{
+      const y=VH*.22+i*(bh+22);g.strokeStyle=C.ink;g.fillStyle=C.card;g.fillRect(fx,y,fw,bh);g.strokeRect(fx+.5,y+.5,fw,bh);
+      const act=(i===0&&!bActive)||(i===1&&bActive);
+      if(i===1){g.fillStyle=fail&&stage>=2?'rgba(194,65,45,.18)':'rgba(10,124,134,.18)';g.fillRect(fx+1,y+1,(fw-2)*fill,bh-2);}else{g.fillStyle='rgba(21,21,21,.08)';g.fillRect(fx+1,y+1,fw-2,bh-2);}
+      if(act){g.strokeStyle=C.acc;g.lineWidth=2;g.strokeRect(fx-3,y-3,fw+6,bh+6);g.lineWidth=1;}
+      for(let k=1;k<16;k++){g.strokeStyle='rgba(21,21,21,.08)';g.beginPath();g.moveTo(fx+fw*k/16,y);g.lineTo(fx+fw*k/16,y+bh);g.stroke();}
+      mono(g,10,600);g.fillStyle=C.ink;g.fillText(b[0],fx+8,y+19);mono(g,9);g.fillStyle=act?C.acc:C.mute;g.textAlign='right';g.fillText(b[1],fx+fw-8,y+19);g.textAlign='left';});
+    wire(g,[[mx+mw,my+30],[fx,VH*.22+bh+11]]);
+    // pipeline
+    const steps=['DOWNLOAD','DECRYPT','CRC-32','SWAP','BOOT'];const cur=stage===0?(ph<.3?0:1):stage===1?2:fail?2:stage===2?3:4;
+    const sw2=(VW*.92)/steps.length,yy=VH*.8;
+    steps.forEach((s,i)=>{const x=VW*.04+i*sw2;g.fillStyle=i<cur?C.ink:i===cur?(fail&&i===2&&stage>=1?C.red:C.acc):'#d9d4ca';g.fillRect(x,yy,sw2-8,3);mono(g,9,600);g.fillStyle=i===cur?g.fillStyle:C.mute;g.fillText(s,x,yy+18);});
+    if(stage>=1){mono(g,10,600);g.fillStyle=fail?C.red:C.grn;g.fillText(fail?'CRC ✗  →  ROLLBACK, BANK A STAYS LIVE':'CRC ✓  IMAGE VERIFIED',fx,VH*.22+2*(bh+22)+12);}
+    cap(g,VW,VH,'FIG. 03 · A/B UPDATE WITH ROLLBACK');
+  },
+  tetra(g,VW,VH,t){
+    const R=[['R1','868.100'],['R2','880.000'],['R3','900.000'],['R4','915.000']];
+    const rx=VW*.4,rw=Math.min(150,VW*.19),rh=26;const nodes=[];for(let i=0;i<7;i++)nodes.push([VW*(.04+((i*37)%17)/17*.22),VH*(.12+((i*53)%13)/13*.5)]);
+    const cnt=this.cnt||(this.cnt=[668,651,653,642]);
+    nodes.forEach((n,i)=>{const r=i%4;const ry=VH*.1+r*(rh+10)+rh/2;const pts=[n,[rx,ry]];wire(g,pts,[2,4]);
+      const f=(t*.4+i*.137)%1;if(f<.02&&!this['f'+i]){cnt[r]++;this['f'+i]=1;}if(f>.5)this['f'+i]=0;const p=along(pts,f);pkt(g,p[0],p[1],'',C.amb);
+      g.fillStyle=C.ink;g.beginPath();g.arc(n[0],n[1],4,0,7);g.fill();});
+    R.forEach((r,i)=>{const y=VH*.1+i*(rh+10);g.fillStyle=C.card;g.strokeStyle=C.ink;g.fillRect(rx,y,rw,rh);g.strokeRect(rx+.5,y+.5,rw,rh);
+      mono(g,10,600);g.fillStyle=C.ink;g.fillText(r[0],rx+8,y+17);mono(g,9);g.fillStyle=C.mute;g.fillText(r[1]+' MHz',rx+32,y+17);g.fillStyle=C.acc;g.textAlign='right';g.fillText(cnt[i],rx+rw-8,y+17);g.textAlign='left';
+      wire(g,[[rx+rw,y+rh/2],[VW*.66,VH*.1+1.5*(rh+10)+rh/2]]);});
+    const mx=VW*.66,mw=Math.min(170,VW*.27),my=VH*.1;box(g,mx,my,mw,4*(rh+10)-10,'STM32F429','FreeRTOS · 4 radio tasks',{d:12,hi:true});
+    for(let i=0;i<4;i++){const y=my+46+i*14;g.fillStyle='#e4e0d7';g.fillRect(mx+10,y,mw-20,6);g.fillStyle=C.grn;g.fillRect(mx+10,y,(mw-20)*(.3+.7*((Math.sin(t*2+i)+1)/2)),6);}
+    mono(g,9,600);g.fillStyle=C.acc;g.fillText('AES-128-CMAC ✓',mx+8,my+4*(rh+10)+8);
+    // spectrum
+    const sy=VH*.93,sx0=VW*.04,sx1=VW*.96,fq=v=>sx0+(v-860)/(920-860)*(sx1-sx0);
+    g.strokeStyle=C.line;g.beginPath();g.moveTo(sx0,sy);g.lineTo(sx1,sy);g.stroke();
+    g.strokeStyle=C.ink;g.beginPath();for(let x=sx0;x<=sx1;x+=2){const f=860+(x-sx0)/(sx1-sx0)*60;let a=Math.random()*3;
+      [868.1,880,900,915].forEach((c,i)=>{a+=Math.exp(-Math.pow((f-c)/.6,2))*(18+10*Math.max(0,Math.sin(t*3+i*1.9)));});x===sx0?g.moveTo(x,sy-a):g.lineTo(x,sy-a);}g.stroke();
+    mono(g,8.5);g.fillStyle=C.mute;[860,880,900,920].forEach(v=>g.fillText(v,fq(v)-8,sy+12));
+    cap(g,VW,VH*.8,'FIG. 04 · FOUR RADIOS, FOUR BUSES');
+  }  ,
+  oct(g,VW,VH,t){
+    const ex=VW*.8,ey=VH*.46,er=Math.min(VH*.3,70);
+    g.fillStyle='#fff';g.strokeStyle=C.ink;g.beginPath();g.ellipse(ex,ey,er*1.5,er,0,0,7);g.fill();g.stroke();
+    const gx=ex+Math.sin(t*.9)*er*.35,gy=ey+Math.cos(t*.7)*er*.2;
+    g.fillStyle=C.blu;g.beginPath();g.arc(gx,gy,er*.55,0,7);g.fill();g.fillStyle=C.ink;g.beginPath();g.arc(gx,gy,er*.25,0,7);g.fill();
+    g.strokeStyle=C.red;g.setLineDash([3,3]);g.strokeRect(gx-er*.6,gy-er*.6,er*1.2,er*1.2);g.setLineDash([]);
+    mono(g,9,600);g.fillStyle=C.red;g.fillText('IR FIXATION LOCK',gx-er*.6,gy-er*.6-6);
+    const hx=VW*.42,hy=VH*.3,hw=Math.min(150,VW*.18);box(g,hx,hy,hw,70,'OCT HEAD','ArMAC 4-axis drive',{d:12,hi:true});
+    g.strokeStyle=C.acc;g.lineWidth=2;const sy=ey+Math.sin(t*3)*er*.6;g.beginPath();g.moveTo(hx+hw,hy+35);g.lineTo(ex-er*1.5,sy);g.stroke();g.lineWidth=1;
+    const ax=['X','Y','Z','θ'];ax.forEach((a,i)=>{const v=Math.sin(t*(.6+i*.3)+i)*(i===3?12:2.5);mono(g,9,600);g.fillStyle=C.ink;g.fillText(a,hx+i*(hw/4),hy+96);g.fillStyle=C.mute;mono(g,9);g.fillText(v.toFixed(i===3?0:2),hx+i*(hw/4)+10,hy+96);});
+    // B-scan layers
+    const bx=VW*.04,bw=VW*.3,by=VH*.18,bh=VH*.6;g.fillStyle='#1a1a22';g.fillRect(bx,by,bw,bh);
+    const cols=['#f2c94c','#e2553f','#9b51e0','#2f80ed','#27ae60'];
+    const prog=(t*.25)%1;
+    cols.forEach((c,i)=>{g.strokeStyle=c;g.lineWidth=2;g.beginPath();for(let x=0;x<=bw*prog;x+=3){const y=by+bh*(.25+i*.13)+Math.sin(x*.03+i)*6-Math.exp(-Math.pow((x-bw*.5)/30,2))*14;x?g.lineTo(bx+x,y):g.moveTo(bx+x,y);}g.stroke();});g.lineWidth=1;
+    mono(g,9,600);g.fillStyle='#fff';g.fillText('B-SCAN',bx+8,by+16);
+    mono(g,9,600);g.fillStyle=C.vio;g.fillText('5G ▲ OFFLOAD',hx,hy-22);
+    cap(g,VW,VH,'FIG. 05 · OCT WITH EYE TRACKING');
+  },
+  bms(g,VW,VH,t){
+    const n=16,x0=VW*.04,w=(VW*.6)/n,base=VH*.82,hmax=VH*.6;let vs=[],hi=0;
+    for(let i=0;i<n;i++){vs.push(3.30+.05*Math.sin(i*1.7+t*.4)+.04*Math.sin(i*.6));if(vs[i]>vs[hi])hi=i;}
+    vs.forEach((v,i)=>{const h=hmax*(v-3.1)/.35;const x=x0+i*w;g.fillStyle=i===hi?C.amb:C.grn;g.fillRect(x+2,base-h,w-4,h);g.strokeStyle=C.ink;g.strokeRect(x+2.5,base-hmax,w-5,hmax);
+      if(i===hi){mono(g,8.5,600);g.fillStyle=C.amb;g.fillText('BAL',x,base-hmax-6);}
+      mono(g,7.5);g.fillStyle=C.mute;g.fillText(String(i+1),x+w/2-4,base+12);});
+    mono(g,9);g.fillStyle=C.mute;g.fillText('CELL VOLTAGES · 16S',x0,VH*.12);
+    const px=VW*.7,py=VH*.15,pw=Math.min(220,VW*.26);box(g,px,py,pw,VH*.62,'48 V PACK','50 A · LVGL dashboard',{d:12,hi:true});
+    const soc=.62+.2*Math.sin(t*.2);const cx=px+pw/2,cy=py+VH*.36,r=Math.min(36,VH*.14);
+    g.lineWidth=7;g.strokeStyle='#e4e0d7';g.beginPath();g.arc(cx,cy,r,Math.PI*.75,Math.PI*2.25);g.stroke();g.strokeStyle=C.blu;g.beginPath();g.arc(cx,cy,r,Math.PI*.75,Math.PI*(.75+1.5*soc));g.stroke();g.lineWidth=1;
+    mono(g,13,700);g.fillStyle=C.ink;g.textAlign='center';g.fillText(Math.round(soc*100)+'%',cx,cy+5);mono(g,8);g.fillStyle=C.mute;g.fillText('SoC',cx,cy+18);g.textAlign='left';
+    ['OV','UV','OC','OT'].forEach((f,i)=>{led(g,px+16+i*(pw-24)/4,py+VH*.56,true,C.grn);mono(g,8.5);g.fillStyle=C.mute;g.fillText(f,px+24+i*(pw-24)/4,py+VH*.56+3);});
+    cap(g,VW,VH,'FIG. 06 · 16-CELL BALANCING');
+  },
+  lora6(g,VW,VH,t){
+    const gx=VW*.55,gw=Math.min(54,VW*.06);
+    for(let i=0;i<6;i++){const x=gx+i*(gw+8);g.fillStyle=C.card;g.strokeStyle=C.ink;g.fillRect(x,VH*.4,gw,44);g.strokeRect(x+.5,VH*.4+.5,gw,44);
+      g.beginPath();g.moveTo(x+gw/2,VH*.4);g.lineTo(x+gw/2,VH*.4-22);g.stroke();mono(g,9,600);g.fillStyle=C.ink;g.fillText('CH'+(i+1),x+6,VH*.4+18);led(g,x+gw/2,VH*.4+32,Math.sin(t*5+i*2)>.3,[C.grn,C.amb,C.blu,C.red,C.vio,C.acc][i]);}
+    const units=[[.08,.25],[.18,.6],[.3,.3],[.12,.8],[.36,.72],[.26,.5]];
+    units.forEach((u,i)=>{const x=VW*u[0],y=VH*u[1];const tx=gx+(i)*(gw+8)+gw/2,ty=VH*.4-22;
+      const f=(t*.35+i*.17)%1;wire(g,[[x,y],[tx,ty]],[2,5]);const p=along([[x,y],[tx,ty]],f);pkt(g,p[0],p[1],'',[C.grn,C.amb,C.blu,C.red,C.vio,C.acc][i]);
+      g.strokeStyle=C.red;g.globalAlpha=1-((t*.8+i*.2)%1);g.beginPath();g.arc(x,y,4+((t*.8+i*.2)%1)*18,0,7);g.stroke();g.globalAlpha=1;
+      g.fillStyle=C.ink;g.beginPath();g.moveTo(x,y-6);g.lineTo(x+5,y+5);g.lineTo(x-5,y+5);g.closePath();g.fill();});
+    mono(g,9);g.fillStyle=C.mute;g.fillText('GPS FIELD UNITS',VW*.04,VH*.12);
+    const cx=gx+3*(gw+8),cy=VH*.12;g.strokeStyle=C.line;g.setLineDash([3,3]);g.beginPath();g.moveTo(gx,VH*.4+60);g.lineTo(gx+6*(gw+8)-8,VH*.4+60);g.stroke();g.setLineDash([]);
+    mono(g,9,600);g.fillStyle=C.acc;g.fillText('INTER-GATEWAY SYNC · CLOUD',gx,VH*.4+76);
+    cap(g,VW,VH,'FIG. 07 · SIX PARALLEL CHANNELS');
+  },
+  aiot(g,VW,VH,t){
+    const gy=VH*.82;g.fillStyle='#d9c7a3';g.fillRect(0,gy,VW,VH-gy);
+    const plants=10,sp=VW*.9/plants,camX=VW*.05+((t*.12)%1)*VW*.9;const sick=[2,5,8];
+    for(let i=0;i<plants;i++){const x=VW*.05+i*sp+sp/2;g.strokeStyle=C.grn;g.lineWidth=3;g.beginPath();g.moveTo(x,gy);g.lineTo(x,gy-VH*.25);g.stroke();g.lineWidth=1;
+      for(let k=0;k<3;k++){g.fillStyle=sick.includes(i)&&k===1?'#9a7b2c':'#3f9a4a';g.beginPath();g.ellipse(x+(k%2?14:-14),gy-VH*(.1+k*.06),14,6,k%2?-.5:.5,0,7);g.fill();}
+      if(sick.includes(i)){g.fillStyle='#6b4a1e';[[-4,0],[3,2]].forEach(o=>{g.beginPath();g.arc(x+14+o[0],gy-VH*.16+o[1],1.8,0,7);g.fill();});
+        if(Math.abs(camX-x)<sp*1.2){g.strokeStyle=C.red;g.lineWidth=1.5;g.strokeRect(x-26,gy-VH*.3,52,VH*.24);g.lineWidth=1;mono(g,8.5,600);g.fillStyle=C.red;g.fillText('BLIGHT 0.94',x-26,gy-VH*.3-4);
+          g.fillStyle='rgba(47,111,224,.55)';for(let d=0;d<10;d++){const dy=((t*3+d*.1)%1);g.beginPath();g.arc(x+(d%5-2)*6,VH*.18+dy*(gy-VH*.18-VH*.3),1.6,0,7);g.fill();}}}}
+    g.strokeStyle=C.ink;g.beginPath();g.moveTo(0,VH*.14);g.lineTo(VW,VH*.14);g.stroke();
+    box(g,camX-40,VH*.04,80,28,'CAM','Jetson',{d:6,hi:true});
+    g.fillStyle='rgba(10,124,134,.08)';g.beginPath();g.moveTo(camX-10,VH*.18);g.lineTo(camX-sp*1.1,gy);g.lineTo(camX+sp*1.1,gy);g.lineTo(camX+10,VH*.18);g.fill();
+    cap(g,VW,VH*.78,'FIG. 08 · DETECT, THEN SPRAY ONLY THERE');
+  },
+  lib(g,VW,VH,t){
+    const x0=VW*.04,w=VW*.46;g.fillStyle='#16181d';g.fillRect(x0,VH*.1,w,VH*.78);
+    const lines=[['lora_init(&radio, 868100000);','200 OK',C.grn],['lora_set_sf(&radio, 9);','200 OK',C.grn],['lora_send(&radio, buf, 300);','413 TOO LARGE',C.amb],['lora_recv(&radio, rx, 1000);','404 NO PACKET',C.vio],['lora_ping(&radio);','503 NO RADIO',C.red],['lora_rssi(&radio);','-62 dBm',C.blu]];
+    const shown=Math.floor((t*.8)%(lines.length+2));
+    lines.slice(0,Math.min(shown,lines.length)).forEach((l,i)=>{const y=VH*.1+22+i*((VH*.78-30)/lines.length);mono(g,10);g.fillStyle='#d6d3cc';g.fillText(l[0],x0+12,y);mono(g,10,700);g.fillStyle=l[2];g.textAlign='right';g.fillText(l[1],x0+w-12,y);g.textAlign='left';});
+    const bx=VW*.58,bw=VW*.38;['SCK','MOSI','MISO','NSS'].forEach((s,i)=>{const y=VH*.2+i*VH*.15;mono(g,9,600);g.fillStyle=C.ink;g.fillText(s,bx,y+4);g.strokeStyle=[C.acc,C.amb,C.vio,C.red][i];g.lineWidth=1.5;g.beginPath();
+      for(let x=0;x<bw-40;x+=2){const ph=(x+t*60)/14;let v=i===0?(Math.floor(ph)%2):i===3?((x+t*60)%260<200?0:1):(Math.sin(Math.floor(ph/2)*7.3+i)>0?1:0);const yy=y-v*12+6;x?g.lineTo(bx+40+x,yy):g.moveTo(bx+40+x,yy);}g.stroke();g.lineWidth=1;});
+    mono(g,9,600);g.fillStyle=C.mute;g.fillText('SPI → RFM9xW',bx,VH*.84);
+    cap(g,VW,VH,'FIG. 09 · STATUS CODES, NOT GUESSWORK');
+  },
+  rfid(g,VW,VH,t){
+    const T=6,ph=(t%T)/T,cyc=Math.floor(t/T);
+    const rx=VW*.3,ry=VH*.2,rw=Math.min(130,VW*.16);box(g,rx,ry,rw,VH*.56,'READER','RFID + keypad',{d:10,hi:ph>.2&&ph<.6});
+    const cx=VW*.06+Math.min(1,ph/.2)*(rx-VW*.06-60);g.fillStyle=C.blu;g.beginPath();g.roundRect?g.roundRect(cx,VH*.36,56,36,5):g.rect(cx,VH*.36,56,36);g.fill();mono(g,8,700);g.fillStyle='#fff';g.fillText('ID CARD',cx+7,VH*.36+21);
+    for(let k=0;k<9;k++){const kx=rx+12+(k%3)*((rw-24)/3),ky=ry+44+Math.floor(k/3)*20;const on=ph>.3&&ph<.55&&Math.floor((ph-.3)*40)%9===k;g.fillStyle=on?C.amb:'#e4e0d7';g.fillRect(kx,ky,(rw-24)/3-4,15);}
+    if(ph>.55){mono(g,11,700);g.fillStyle=C.grn;g.fillText('✓ VERIFIED',rx+10,ry+VH*.5);}
+    const lx=VW*.56,lw=VW*.4;g.fillStyle='#fff';g.strokeStyle=C.ink;g.fillRect(lx,VH*.12,lw,VH*.7);g.strokeRect(lx+.5,VH*.12+.5,lw,VH*.7);
+    mono(g,9,600);g.fillStyle=C.mute;g.fillText('attendance.csv',lx+10,VH*.12+16);
+    const n=Math.min(6,3+cyc%4+(ph>.6?1:0));for(let i=0;i<n;i++){const y=VH*.12+34+i*16;mono(g,9);g.fillStyle=i===n-1&&ph>.6?C.acc:C.ink;g.fillText(`09:${String(2+i*3).padStart(2,'0')}, ID-${4170+i*13}, CARD+PIN, OK`,lx+10,y);}
+    cap(g,VW,VH,'FIG. 10 · TWO-FACTOR ATTENDANCE');
+  },
+  tap(g,VW,VH,t){
+    const tx=VW*.3,ty=VH*.18;g.fillStyle='#c7ccd2';g.strokeStyle=C.ink;g.fillRect(tx-80,ty,120,22);g.strokeRect(tx-80,ty,120,22);g.fillRect(tx+20,ty,22,50);g.strokeRect(tx+20,ty,22,50);
+    const hand=Math.sin(t*.8)>0;const hx=tx+31+(hand?0:60);g.fillStyle='#e2a77a';g.beginPath();g.ellipse(hx+20,VH*.62,26,14,0,0,7);g.fill();
+    g.strokeStyle=C.red;g.setLineDash([3,3]);g.beginPath();g.moveTo(tx+31,ty+50);g.lineTo(tx+31,VH*.55);g.stroke();g.setLineDash([]);mono(g,8.5,600);g.fillStyle=C.red;g.fillText('IR PROXIMITY',tx+48,ty+64);
+    if(hand){g.fillStyle='rgba(47,111,224,.7)';for(let d=0;d<14;d++){const dy=((t*2.5+d*.071)%1);g.beginPath();g.arc(tx+31+Math.sin(d)*3,ty+52+dy*(VH*.75-ty-52),2.2,0,7);g.fill();}}
+    g.fillStyle='#e4e0d7';g.fillRect(tx-30,VH*.82,130,10);
+    const L=(12.4+t*(hand?.05:0)).toFixed(2);this.L=(this.L||12)+(hand?.004:0);
+    box(g,VW*.6,VH*.25,Math.min(190,VW*.3),VH*.5,'VALVE '+(hand?'OPEN':'CLOSED'),'flow sensor · IoT',{d:10,hi:hand});
+    mono(g,20,700);g.fillStyle=C.blu;g.fillText(this.L.toFixed(2)+' L',VW*.6+10,VH*.25+VH*.38);
+    cap(g,VW,VH,'FIG. 11 · TOUCH-FREE TAP, METERED');
+  },
+  bot(g,VW,VH,t){
+    const msgs=[['u','Is the lab open on Saturday?'],['b','Yes, 10:00 to 14:00. Shall I book a slot?'],['u','Book 11:00 for two people'],['b','Done. Slot 11:00 booked for 2.']];
+    const T=8,ph=(t%T)/T,n=Math.min(4,Math.floor(ph*5)+1);const x0=VW*.04,w=VW*.5;
+    msgs.slice(0,n).forEach((m,i)=>{const y=VH*.1+i*(VH*.2);mono(g,10);const tw=g.measureText(m[1]).width+20;const bx=m[0]==='u'?x0+w-tw:x0;
+      g.fillStyle=m[0]==='u'?C.blu:'#fff';g.strokeStyle=C.line;g.beginPath();g.roundRect?g.roundRect(bx,y,tw,26,10):g.rect(bx,y,tw,26);g.fill();if(m[0]!=='u')g.stroke();g.fillStyle=m[0]==='u'?'#fff':C.ink;g.fillText(m[1],bx+10,y+17);});
+    const ints=[['booking',.86,C.acc],['hours',.08,C.amb],['smalltalk',.04,C.vio],['other',.02,C.red]];const ix=VW*.62,iw=VW*.32;
+    mono(g,9,600);g.fillStyle=C.mute;g.fillText('INTENT CLASSIFIER',ix,VH*.16);
+    ints.forEach((it,i)=>{const y=VH*.24+i*VH*.15;const v=it[1]*(.8+.2*Math.sin(t*2+i));mono(g,9);g.fillStyle=C.ink;g.fillText(it[0],ix,y+10);g.fillStyle='#e4e0d7';g.fillRect(ix+80,y,iw-80,12);g.fillStyle=it[2];g.fillRect(ix+80,y,(iw-80)*v,12);});
+    cap(g,VW,VH,'FIG. 12 · INTENT, THEN ANSWER');
+  }  ,
+  flow(g,VW,VH,t){
+    const H=VH*(VW<760?.86:.6),top=VH*.07;const cols=[['01','SENSE',C.acc],['02','COMPUTE',C.blu],['03','DECIDE',C.vio],['04','ACT',C.red],['05','CONNECT',C.amb]];
+    const X=[.04,.24,.43,.6,.86].map(v=>v*VW);
+    cols.forEach((c,i)=>{mono(g,10,700);g.fillStyle=c[2];g.fillText(c[0],X[i],top);mono(g,10,600);g.fillStyle=C.ink;g.fillText(c[1],X[i]+24,top);g.fillStyle=c[2];g.fillRect(X[i],top+8,Math.min(120,VW*.12),2);});
+    // sensors
+    const sens=[['IMU','6-axis · SPI'],['ToF / LiDAR','ranging · I²C'],['CAMERA','MIPI CSI-2'],['ENCODER','quadrature']];const sw=Math.min(140,VW*.14),sh=34;
+    const sy=i=>top+34+i*(H-30)/4;
+    const mx=X[1],mw=Math.min(170,VW*.15),my=top+40,mh=H*.78;
+    sens.forEach((s,i)=>{const y=sy(i);const pts=[[X[0]+sw,y+sh/2],[mx-14,y+sh/2],[mx-14,my+30+i*22],[mx,my+30+i*22]];wire(g,pts);
+      const p=along(pts,(t*.5+i*.23)%1);pkt(g,p[0],p[1],'',C.acc);box(g,X[0],y,sw,sh,s[0],s[1],{d:6});
+      // live trace
+      g.strokeStyle=C.acc;g.globalAlpha=.6;g.beginPath();for(let k=0;k<sw-60;k+=3){const v=Math.sin(k*.15+t*(3+i)+i)*4*(i===3?Math.sign(Math.sin(k*.3+t*6)):1);k?g.lineTo(X[0]+sw-56+k*.5,y+22+v*.5):g.moveTo(X[0]+sw-56,y+22+v*.5);}g.stroke();g.globalAlpha=1;});
+    // MCU with RTOS tasks
+    box(g,mx,my,mw,mh,'MCU · RTOS','Cortex-M · ThreadX / FreeRTOS',{d:14,hi:true});
+    const tasks=[['sensor_task',C.acc,.3],['control_1kHz',C.blu,.6],['dsp_task',C.vio,.45],['comms_task',C.amb,.25],['watchdog',C.grn,.1]];
+    tasks.forEach((tk,i)=>{const y=my+56+i*((mh-80)/5);mono(g,8.5);g.fillStyle=C.mute;g.fillText(tk[0],mx+10,y);g.fillStyle='#ece8df';g.fillRect(mx+10,y+5,mw-20,7);
+      for(let k=0;k<12;k++){const on=Math.sin(k*2.3+i+t*(2+i*.7))>1-tk[2]*2;if(on){g.fillStyle=tk[1];g.fillRect(mx+10+k*(mw-20)/12,y+5,(mw-20)/12-1,7);}}});
+    // AI/DSP
+    const ax=X[2],aw=Math.min(150,VW*.14),ay=my+mh*.12,ah=mh*.62;box(g,ax,ay,aw,ah,'EDGE AI · DSP','NPU / CMSIS-DSP',{d:12});
+    const L=[3,5,5,2];const nx=k=>ax+18+k*(aw-36)/3,ny=(k,j)=>ay+50+(j+.5)*(ah-62)/L[k];
+    for(let k=0;k<3;k++)for(let a=0;a<L[k];a++)for(let b=0;b<L[k+1];b++){g.strokeStyle=`rgba(123,79,216,${.12+.35*Math.max(0,Math.sin(t*3+a+b+k))})`;g.beginPath();g.moveTo(nx(k),ny(k,a));g.lineTo(nx(k+1),ny(k+1,b));g.stroke();}
+    for(let k=0;k<4;k++)for(let a=0;a<L[k];a++){g.fillStyle=k===3&&a===0?C.vio:'#fff';g.strokeStyle=C.vio;g.beginPath();g.arc(nx(k),ny(k,a),4.5,0,7);g.fill();g.stroke();}
+    mono(g,8.5,600);g.fillStyle=C.vio;g.fillText('PICK  0.97',ax+10,ay+ah-8);
+    let pts=[[mx+mw,my+mh*.4],[ax,my+mh*.4]];wire(g,pts);let p=along(pts,(t*.6)%1);pkt(g,p[0],p[1],'',C.blu);
+    pts=[[ax+aw,my+mh*.4],[X[3],my+mh*.4]];wire(g,pts);p=along(pts,(t*.6+.5)%1);pkt(g,p[0],p[1],'',C.vio);
+    // motor driver
+    const dx=X[3],dw=Math.min(120,VW*.1),dy=my+mh*.28,dh=70;box(g,dx,dy,dw,dh,'MOTOR DRV','PWM · FOC',{d:10});
+    g.strokeStyle=C.red;g.lineWidth=1.5;g.beginPath();for(let k=0;k<dw-20;k+=2){const v=(Math.sin((k+t*80)*.25)>0?1:0);g.lineTo(dx+10+k,dy+dh-10-v*10);}g.stroke();g.lineWidth=1;
+    // robotic arm
+    const bx=X[3]+dw+VW*.08,by=top+H*.98,L1=Math.min(H*.42,150,VW*.11),L2=Math.min(H*.36,130,VW*.095);
+    const belt0=dx+dw+20,belt1=VW*.98,beltY=by;g.fillStyle='#d9d4ca';g.fillRect(belt0,beltY+10,belt1-belt0,8);g.strokeStyle=C.ink;g.strokeRect(belt0+.5,beltY+10.5,belt1-belt0,8);
+    for(let k=0;k<(belt1-belt0)/14;k++){g.fillStyle='rgba(21,21,21,.25)';g.fillRect(belt0+((k*14+t*30)%(belt1-belt0)),beltY+12,2,4);}
+    const T=5,ph=(t%T)/T;const pickX=bx+L1*.95,dropX=bx-L1*.55;
+    const lerp=(a,b,k)=>a+(b-a)*k,e=k=>k*k*(3-2*k);
+    let tx,ty;if(ph<.3){const k=e(ph/.3);tx=lerp(dropX,pickX,k);ty=by-60-Math.sin(k*Math.PI)*40;}else if(ph<.4){tx=pickX;ty=lerp(by-60,by-6,e((ph-.3)/.1));}else if(ph<.7){const k=e((ph-.4)/.3);tx=lerp(pickX,dropX,k);ty=lerp(by-6,by-60,Math.min(1,k*3))-Math.sin(k*Math.PI)*40;}else{tx=dropX;ty=by-60;}
+    const sx=bx,syy=by-26;let ddx=tx-sx,ddy=ty-syy;let d=Math.min(L1+L2-1,Math.hypot(ddx,ddy));
+    const a2=Math.acos((d*d-L1*L1-L2*L2)/(2*L1*L2));const a1=Math.atan2(ddy,ddx)-Math.atan2(L2*Math.sin(a2),L1+L2*Math.cos(a2));
+    const j1=[sx+L1*Math.cos(a1),syy+L1*Math.sin(a1)],j2=[j1[0]+L2*Math.cos(a1+a2),j1[1]+L2*Math.sin(a1+a2)];
+    // boxes on belt
+    const holding=ph>=.4&&ph<.7;for(let k=0;k<4;k++){const x=belt0+((k*110+t*30)%(belt1-belt0));if(Math.abs(x-pickX)<18&&holding)continue;g.fillStyle=[C.amb,C.acc,C.blu,C.red][k];g.fillRect(x-10,beltY-10,20,20);g.strokeStyle=C.ink;g.strokeRect(x-9.5,beltY-9.5,20,20);}
+    g.fillStyle=C.ink;g.fillRect(sx-30,by,60,14);g.fillRect(sx-12,syy,24,26);
+    g.lineCap='round';g.strokeStyle='#2b2d33';g.lineWidth=16;g.beginPath();g.moveTo(sx,syy);g.lineTo(j1[0],j1[1]);g.stroke();g.strokeStyle=C.red;g.lineWidth=12;g.beginPath();g.moveTo(j1[0],j1[1]);g.lineTo(j2[0],j2[1]);g.stroke();g.lineCap='butt';g.lineWidth=1;
+    [[sx,syy],j1].forEach(j=>{g.fillStyle='#fff';g.beginPath();g.arc(j[0],j[1],7,0,7);g.fill();g.strokeStyle=C.ink;g.stroke();});
+    const op=holding?5:10;g.strokeStyle=C.ink;g.lineWidth=3;g.beginPath();g.moveTo(j2[0]-op,j2[1]);g.lineTo(j2[0]-op,j2[1]+12);g.moveTo(j2[0]+op,j2[1]);g.lineTo(j2[0]+op,j2[1]+12);g.moveTo(j2[0]-op,j2[1]);g.lineTo(j2[0]+op,j2[1]);g.stroke();g.lineWidth=1;
+    if(holding){g.fillStyle=C.amb;g.fillRect(j2[0]-9,j2[1]+4,18,18);}
+    g.fillStyle='#ece8df';g.strokeStyle=C.ink;g.fillRect(dropX-26,by-4,52,18);g.strokeRect(dropX-25.5,by-3.5,52,18);mono(g,8,600);g.fillStyle=C.mute;g.fillText('BIN',dropX-8,by+9);
+    pts=[[dx+dw/2,dy+dh],[dx+dw/2,by+7],[sx-30,by+7]];wire(g,pts);p=along(pts,(t*.8)%1);pkt(g,p[0],p[1],'',C.red);
+    // connect
+    const cx=X[4],cy=top+30,cw=Math.min(130,VW*.11);box(g,cx,cy,cw,40,'GATEWAY','Modbus · BLE · LoRa',{d:8});
+    g.fillStyle='#fff';g.strokeStyle=C.ink;const ccx=cx+cw/2,ccy=cy+90;g.beginPath();g.arc(ccx-16,ccy,14,Math.PI*.5,Math.PI*1.5);g.arc(ccx,ccy-12,18,Math.PI,0);g.arc(ccx+18,ccy,14,Math.PI*1.5,Math.PI*.5);g.closePath();g.fill();g.stroke();mono(g,8.5,600);g.fillStyle=C.amb;g.fillText('CLOUD',ccx-15,ccy+4);
+    pts=[[mx+mw,my+20],[cx,my+20]];wire(g,pts,[4,4]);p=along(pts,(t*.4)%1);pkt(g,p[0],p[1],'DATA',C.amb);p=along(pts,1-((t*.4+.5)%1));pkt(g,p[0],p[1],'OTA',C.grn);
+    wire(g,[[ccx,cy+40],[ccx,ccy-30]]);
+  }
+
+};
+  document.querySelectorAll('canvas[data-viz]').forEach(cv=>{
+    const fn=S[cv.dataset.viz];const st={};const g=cv.getContext('2d');let W=0,H=0,s=1,VW=1,VH=1;
+    const fit=()=>{const r=cv.getBoundingClientRect();W=r.width;H=r.height;const dpr=Math.min(devicePixelRatio||1,2);cv.width=W*dpr;cv.height=H*dpr;s=Math.max(.62,Math.min(1.25,W/900));VW=W/s;VH=H/s;g.setTransform(dpr*s,0,0,dpr*s,0,0);};
+    fit();addEventListener('resize',fit);
+    const vis=onVisible(cv);let t=reduce?3:0,last=performance.now();
+    const draw=()=>{g.clearRect(0,0,VW,VH);grid(g,VW,VH);fn.call(st,g,VW,VH,t);};
+    draw();
+    (function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/1000,.05);last=now;if(!vis()||reduce)return;t+=dt;draw();})(performance.now());
+  });
+}
+
+/* ---------- posts ---------- */
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+fetch('posts.json').then(r=>{if(!r.ok)throw 0;return r.json();}).then(list=>{
+  list.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  const fmt=d=>d?new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'Featured';
+  document.getElementById('postlist').innerHTML=list.slice(0,6).map(p=>`<a class="post" href="${esc(p.url)}" target="_blank" rel="noopener"><div class="k"><span>${esc(p.kind)}</span><span>${esc(fmt(p.date))}</span></div><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></a>`).join('');
+}).catch(()=>{document.getElementById('postlist').innerHTML='<div class="empty">Posts couldn\'t load here. <a href="https://www.linkedin.com/in/subhrajit-majumder-260218127/recent-activity/all/" target="_blank" rel="noopener" style="color:var(--accent)">Read them on LinkedIn ↗</a></div>';});
+
+/* ---------- mail buttons: open the mail app, and copy the address in case the viewer blocks it ---------- */
+document.querySelectorAll('a[data-mail]').forEach(a=>a.addEventListener('click',()=>{const m=document.getElementById('rolemsg');
+  try{navigator.clipboard.writeText('subhrajitkpc@gmail.com').then(()=>{m.textContent='Opening your mail app. The address subhrajitkpc@gmail.com is also copied.';}).catch(()=>{m.textContent='Email subhrajitkpc@gmail.com with the subject: '+a.dataset.mail+'.';});}catch(_){m.textContent='Email subhrajitkpc@gmail.com with the subject: '+a.dataset.mail+'.';}}));
+/* ---------- CV download: inside claude.ai the viewer saves through the downloads capability; elsewhere the plain link works ---------- */
+(function(){const btn=document.getElementById('cvbtn');if(!btn)return;let dl=null,blob=null;
+  if(window.claude&&claude.use){claude.use('downloads').then(d=>{dl=d;if(d)fetch(btn.getAttribute('href')).then(r=>r.ok?r.blob():null).then(b=>{blob=b;}).catch(()=>{});}).catch(()=>{});}
+  btn.addEventListener('click',e=>{if(!dl||!blob)return;e.preventDefault();const m=document.getElementById('rolemsg');
+    dl.save({filename:'Subhrajit_Majumder_CV.pdf',data:blob}).then(()=>{m.textContent='CV saved.';}).catch(err=>{const c=err&&err.code;m.textContent=c==='declined'?'Download cancelled.':c==='rate_limited'?'One moment, then try again.':'Download isn\'t available here. Email subhrajitkpc@gmail.com for the CV.';});});
+})();
+/* ---------- copy helpers ---------- */
+function copyText(text,fb){return navigator.clipboard.writeText(text).then(()=>true).catch(()=>{if(fb){fb.hidden=false;fb.value=text;fb.focus();fb.select();}return false;});}
+document.getElementById('copymail').addEventListener('click',e=>{const b=e.currentTarget;
+  try{copyText('subhrajitkpc@gmail.com').then(ok=>{b.textContent=ok?'Copied':'Select it above';});}catch(_){b.textContent='Select it above';}
+  setTimeout(()=>b.textContent='Copy email',2200);});
+document.getElementById('briefform').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();
+  const text=`Project brief\n\nService: ${v('f-type')}\nMCU / board: ${v('f-mcu')||'not decided'}\nBudget: ${v('f-budget')}\nTimeline: ${v('f-when')}\n\nProblem:\n${v('f-desc')||'(describe here)'}`;
+  const out=document.getElementById('briefout'),msg=document.getElementById('formmsg');let p;try{p=copyText(text,out);}catch(_){out.hidden=false;out.value=text;out.select();p=Promise.resolve(false);}
+  p.then(ok=>{msg.textContent=ok?'Brief copied. Open my Upwork profile and paste it into a message.':'Copy the brief below, then paste it into an Upwork message.';});});
+
+(function fitWord(){const w=document.getElementById('wordmark');if(!w)return;const go=()=>{w.style.fontSize='';const cs=parseFloat(getComputedStyle(w).fontSize);w.style.whiteSpace='nowrap';const r=w.scrollWidth/(w.parentElement.clientWidth*0.96);if(r>1)w.style.fontSize=(cs/r)+'px';};go();addEventListener('resize',go);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);})();
+if(hasGL){[initFace].forEach(f=>{try{f();}catch(e){console.error(e);}});}
+initJourney();
+try{initLab();}catch(e){console.error(e);}
+try{initViz();}catch(e){console.error(e);}
+})();
+</script>
